@@ -1,0 +1,438 @@
+{% extends "base.html" %}
+
+{% block public_content %}
+
+<div class="history-page">
+
+    <div class="history-container">
+
+
+        <!-- =================================================
+             HEADER
+        ================================================= -->
+
+        <div class="history-header">
+
+            <div class="history-title">
+
+                <h1>
+                    Scan History
+                </h1>
+
+                <p>
+                    View and review your previous RegionalGuard scans.
+                </p>
+
+            </div>
+
+
+            <a
+                href="/dashboard"
+                class="dashboard-btn"
+            >
+                ← Dashboard
+            </a>
+
+        </div>
+
+
+
+        <!-- =================================================
+             STATISTICS
+        ================================================= -->
+
+        <div class="stats-grid">
+
+
+            <!-- TOTAL -->
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    TOTAL SCANS
+                </div>
+
+                <div class="stat-number">
+                    {{ total_scans }}
+                </div>
+
+            </div>
+
+
+            <!-- HIGH RISK -->
+
+            <div class="stat-card high">
+
+                <div class="stat-label">
+                    HIGH RISK
+                </div>
+
+                <div class="stat-number">
+                    {{ high_risk }}
+                </div>
+
+            </div>
+
+
+            <!-- CAUTION -->
+
+            <div class="stat-card caution">
+
+                <div class="stat-label">
+                    CAUTION
+                </div>
+
+                <div class="stat-number">
+                    {{ caution }}
+                </div>
+
+            </div>
+
+
+            <!-- SAFE -->
+
+            <div class="stat-card safe">
+
+                <div class="stat-label">
+                    SAFE
+                </div>
+
+                <div class="stat-number">
+                    {{ safe }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             HISTORY CARD
+        ================================================= -->
+
+        <div class="history-card">
+
+
+            <div class="toolbar">
+
+                <div class="toolbar-left">
+
+                    <span class="history-description">
+                        All RegionalGuard analysis records
+                    </span>
+
+                </div>
+
+
+                <!-- CLEAR HISTORY -->
+
+                <form
+                    action="/clear-history"
+                    method="POST"
+                >
+
+                    <button
+                        type="submit"
+                        class="clear-btn"
+                    >
+                        Clear History
+                    </button>
+
+                </form>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 HISTORY TABLE
+            ================================================= -->
+
+            {% if scans %}
+
+                <div class="table-wrapper">
+
+                    <table class="history-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Type
+                                </th>
+
+                                <th>
+                                    Language
+                                </th>
+
+                                <th>
+                                    Category
+                                </th>
+
+                                <th>
+                                    Risk
+                                </th>
+
+                                <th>
+                                    Score
+                                </th>
+
+                                <th>
+                                    Content
+                                </th>
+
+                                <th>
+                                    Date
+                                </th>
+
+                                <th>
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                            {% for scan in scans %}
+
+                                <tr>
+
+
+                                    <!-- TYPE -->
+
+                                    <td>
+
+                                        <div class="scan-type">
+
+                                            <div class="scan-icon">
+
+                                                {% if scan["scan_type"] == "Message" %}
+
+                                                    ✉️
+
+                                                {% elif scan["scan_type"] == "Screenshot" %}
+
+                                                    📷
+
+                                                {% elif scan["scan_type"] == "URL" %}
+
+                                                    🔗
+
+                                                {% elif scan["scan_type"] == "News" %}
+
+                                                    📰
+
+                                                {% elif scan["scan_type"] == "Social Media" %}
+
+                                                    📱
+
+                                                {% elif scan["scan_type"] == "Forwarded Message" %}
+
+                                                    ↗
+
+                                                {% else %}
+
+                                                    ◈
+
+                                                {% endif %}
+
+                                            </div>
+
+
+                                            {{ scan["scan_type"] }}
+
+                                        </div>
+
+                                    </td>
+
+
+
+                                    <!-- LANGUAGE -->
+
+                                    <td>
+
+                                        <span class="language-pill">
+
+                                            {% if scan["language"] == "marathi" %}
+
+                                                Marathi (मराठी)
+
+                                            {% elif scan["language"] == "hindi" %}
+
+                                                Hindi (हिन्दी)
+
+                                            {% elif scan["language"] == "hinglish" %}
+
+                                                Hinglish
+
+                                            {% elif scan["language"] == "english" %}
+
+                                                English
+
+                                            {% else %}
+
+                                                {{ scan["language"] or "Unknown" }}
+
+                                            {% endif %}
+
+                                        </span>
+
+                                    </td>
+
+
+
+                                    <!-- CATEGORY -->
+
+                                    <td>
+
+                                        <strong>
+
+                                            {{ scan["category"] or "Needs Review" }}
+
+                                        </strong>
+
+                                    </td>
+
+
+
+                                    <!-- RISK -->
+
+                                    <td>
+
+                                        {% if scan["risk_level"] == "High Risk" %}
+
+                                            <span class="risk-badge risk-high">
+                                                HIGH RISK
+                                            </span>
+
+                                        {% elif scan["risk_level"] == "Caution" %}
+
+                                            <span class="risk-badge risk-caution">
+                                                CAUTION
+                                            </span>
+
+                                        {% elif scan["risk_level"] == "Safe" %}
+
+                                            <span class="risk-badge risk-safe">
+                                                SAFE
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="risk-badge risk-caution">
+                                                {{ scan["risk_level"] or "UNKNOWN" }}
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+
+                                    <!-- SCORE -->
+
+                                    <td>
+
+                                        <span class="score-value">
+
+                                            {{ scan["score"]|round|int }}
+
+                                        </span>
+
+                                        /100
+
+                                    </td>
+
+
+
+                                    <!-- CONTENT -->
+
+                                    <td>
+
+                                        <div class="message-preview">
+
+                                            {{ scan["message"] or "No content available" }}
+
+                                        </div>
+
+                                    </td>
+
+
+
+                                    <!-- DATE -->
+
+                                    <td>
+
+                                        {{ scan["created_at"] }}
+
+                                    </td>
+
+
+
+                                    <!-- VIEW -->
+
+                                    <td>
+
+                                        <a
+                                            href="/scan-details/{{ scan['id'] }}"
+                                            class="view-btn"
+                                        >
+                                            View
+                                        </a>
+
+                                    </td>
+
+
+                                </tr>
+
+                            {% endfor %}
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+            {% else %}
+
+
+                <!-- =================================================
+                     EMPTY STATE
+                ================================================= -->
+
+                <div class="empty-message">
+
+                    <div class="empty-icon">
+                        📋
+                    </div>
+
+                    <div class="empty-title">
+                        No Scan History Yet
+                    </div>
+
+                    <div class="empty-text">
+                        Your message, screenshot, URL, news and
+                        social-media scans will appear here.
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+{% endblock %}

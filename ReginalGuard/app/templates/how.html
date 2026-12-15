@@ -1,0 +1,304 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+RegionalGuard - How It Works
+{% endblock %}
+
+{% block public_content %}
+
+<!-- NAVIGATION -->
+
+<header class="public-nav">
+
+    <div class="brand">
+        <span class="shield">RG</span>
+        <b>RegionalGuard</b>
+    </div>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('features') }}">Features</a>
+        <a href="{{ url_for('how') }}">How It Works</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('auth.login') }}">Login</a>
+        <a class="btn small" href="{{ url_for('auth.signup') }}">
+            Get Started
+        </a>
+    </nav>
+
+</header>
+
+
+<!-- PAGE HERO -->
+
+<section class="page-hero">
+
+    <span class="pill">Simple • Smart • Secure</span>
+
+    <h1>
+        How <span>RegionalGuard</span> Works
+    </h1>
+
+    <p>
+        RegionalGuard uses rule-based detection, text-processing
+        techniques and language analysis to examine suspicious
+        messages and help users understand potential digital risks.
+    </p>
+
+</section>
+
+
+<!-- PROCESS STEPS -->
+
+<section class="how-page">
+
+    <div class="process-container">
+
+        <div class="process-step">
+            <div class="step-number">01</div>
+
+            <div class="process-content">
+                <h2>📩 Enter the Message</h2>
+
+                <p>
+                    Paste or type a suspicious message received
+                    through WhatsApp, SMS, social media or any
+                    other digital platform.
+                </p>
+
+                <span class="process-tag">Message Input</span>
+            </div>
+        </div>
+
+
+        <div class="process-step">
+            <div class="step-number">02</div>
+
+            <div class="process-content">
+                <h2>🌐 Detect the Language</h2>
+
+                <p>
+                    The system identifies the language used in
+                    the message, including Marathi, Hindi, English
+                    and commonly used code-mixed languages.
+                </p>
+
+                <span class="process-tag">Language Detection</span>
+            </div>
+        </div>
+
+
+        <div class="process-step">
+            <div class="step-number">03</div>
+
+            <div class="process-content">
+                <h2>⚙️ Rule-Based & Text Analysis</h2>
+
+                <p>
+                    The message is processed using text-processing
+                    techniques and predefined detection rules to
+                    identify suspicious keywords and common patterns.
+                </p>
+
+                <span class="process-tag">Pattern Analysis</span>
+            </div>
+        </div>
+
+
+        <div class="process-step">
+            <div class="step-number">04</div>
+
+            <div class="process-content">
+                <h2>📊 Risk Assessment</h2>
+
+                <p>
+                    The system evaluates the detected indicators
+                    and generates a risk assessment: Safe,
+                    Caution or High Risk.
+                </p>
+
+                <span class="process-tag">Risk Assessment</span>
+            </div>
+        </div>
+
+
+        <div class="process-step">
+            <div class="step-number">05</div>
+
+            <div class="process-content">
+                <h2>💡 Understand the Result</h2>
+
+                <p>
+                    RegionalGuard displays the important
+                    indicators behind the result, helping users
+                    understand why a message may be suspicious.
+                </p>
+
+                <span class="process-tag">Result Explanation</span>
+            </div>
+        </div>
+
+
+        <div class="process-step">
+            <div class="step-number">06</div>
+
+            <div class="process-content">
+                <h2>🛡️ Take Safe Action</h2>
+
+                <p>
+                    Based on the result, users can be more careful
+                    before clicking suspicious links, sharing
+                    personal information or forwarding misleading content.
+                </p>
+
+                <span class="process-tag">Stay Protected</span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DETECTION FLOW -->
+
+<section class="ai-flow-section">
+
+    <span class="pill">Behind the System</span>
+
+    <h2>From Message to Protection</h2>
+
+    <p class="flow-description">
+        RegionalGuard follows a structured process to analyze
+        messages and present an understandable risk assessment.
+    </p>
+
+
+    <div class="ai-flow">
+
+        <div class="ai-box">
+            <span class="ai-box-icon">📩</span>
+            <h3>Message</h3>
+            <p>Input content</p>
+        </div>
+
+        <div class="ai-arrow">→</div>
+
+        <div class="ai-box">
+            <span class="ai-box-icon">🌐</span>
+            <h3>Language</h3>
+            <p>Language identification</p>
+        </div>
+
+        <div class="ai-arrow">→</div>
+
+        <div class="ai-box">
+            <span class="ai-box-icon">⚙️</span>
+            <h3>Preprocessing</h3>
+            <p>Text processing</p>
+        </div>
+
+        <div class="ai-arrow">→</div>
+
+        <div class="ai-box">
+            <span class="ai-box-icon">🔍</span>
+            <h3>Detection</h3>
+            <p>Rule-based analysis</p>
+        </div>
+
+        <div class="ai-arrow">→</div>
+
+        <div class="ai-box">
+            <span class="ai-box-icon">📊</span>
+            <h3>Assessment</h3>
+            <p>Risk evaluation</p>
+        </div>
+
+        <div class="ai-arrow">→</div>
+
+        <div class="ai-box">
+            <span class="ai-box-icon">🛡️</span>
+            <h3>Result</h3>
+            <p>Clear explanation</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+
+<section class="final-cta">
+
+    <span class="pill">Ready to Stay Safe?</span>
+
+    <h2>Think Before You Click.</h2>
+
+    <p>
+        Check suspicious messages before you trust or share them.
+    </p>
+
+    <a class="btn" href="{{ url_for('auth.signup') }}">
+        Get Started →
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-brand">
+        <span class="shield">RG</span>
+        <b>RegionalGuard</b>
+    </div>
+
+    <p>
+        Digital protection against scams and misinformation.
+    </p>
+
+    <div class="footer-links">
+
+        <a class="footer-link" href="{{ url_for('home') }}">
+            <span class="footer-link-icon">⌂</span>
+            <span>Home</span>
+        </a>
+
+        <a class="footer-link" href="{{ url_for('features') }}">
+            <span class="footer-link-icon">✦</span>
+            <span>Features</span>
+        </a>
+
+        <a class="footer-link" href="{{ url_for('how') }}">
+            <span class="footer-link-icon">⇄</span>
+            <span>How It Works</span>
+        </a>
+
+        <a class="footer-link" href="{{ url_for('about') }}">
+            <span class="footer-link-icon">ⓘ</span>
+            <span>About</span>
+        </a>
+
+        <a class="footer-link" href="{{ url_for('contact') }}">
+            <span class="footer-link-icon">✉</span>
+            <span>Contact</span>
+        </a>
+
+        <a class="footer-link" href="{{ url_for('auth.login') }}">
+            <span class="footer-link-icon">↗</span>
+            <span>Login</span>
+        </a>
+
+    </div>
+
+    <p class="copyright">
+        © 2026 RegionalGuard. All rights reserved.
+    </p>
+
+</footer>
+
+{% endblock %}

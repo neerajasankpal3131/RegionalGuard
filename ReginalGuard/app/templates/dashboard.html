@@ -1,0 +1,671 @@
+
+{% extends "base.html" %}
+
+{% block title %}RegionalGuard - Dashboard{% endblock %}
+
+{% block public_content %}
+
+<div class="dashboard-page">
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar">
+
+            <div class="dashboard-logo">
+                <div class="shield">RG</div>
+                <strong>RegionalGuard</strong>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="dashboard-nav-title">MAIN MENU</div>
+
+                <nav class="dashboard-nav">
+                    <a href="/dashboard" class="active">
+                        <span class="dashboard-nav-icon">⌂</span>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="/check-message">
+                        <span class="dashboard-nav-icon">💬</span>
+                        <span>Check Message</span>
+                    </a>
+
+                    <a href="/screenshot-ocr">
+                        <span class="dashboard-nav-icon">🖼️</span>
+                        <span>Screenshot OCR</span>
+                    </a>
+
+                    <a href="/check-url">
+                        <span class="dashboard-nav-icon">🔗</span>
+                        <span>Check URL</span>
+                    </a>
+
+                    <a href="/real-world-news">
+                        <span class="dashboard-nav-icon">📰</span>
+                        <span>News Verification</span>
+                    </a>
+
+                    <a href="/social-post">
+                        <span class="dashboard-nav-icon">◉</span>
+                        <span>Social Post</span>
+                    </a>
+
+                    <a href="/forwarded-message">
+                        <span class="dashboard-nav-icon">↗</span>
+                        <span>Forwarded Message</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- YOUR ACTIVITY -->
+            <div class="sidebar-section">
+                <div class="dashboard-nav-title">YOUR ACTIVITY</div>
+
+                <nav class="dashboard-nav">
+                    <a href="/history">
+                        <span class="dashboard-nav-icon">◷</span>
+                        <span>History</span>
+                    </a>
+
+                    <a href="/analytics">
+                        <span class="dashboard-nav-icon">◒</span>
+                        <span>Analytics</span>
+                    </a>
+
+                    <a href="/reports">
+                        <span class="dashboard-nav-icon">▤</span>
+                        <span>Reports</span>
+                    </a>
+
+                    <a href="/user-feedback">
+                        <span class="dashboard-nav-icon">★</span>
+                        <span>Feedback</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- ACCOUNT -->
+            <div class="sidebar-section">
+                <div class="dashboard-nav-title">ACCOUNT</div>
+
+                <nav class="dashboard-nav">
+                    <a href="/settings">
+                        <span class="dashboard-nav-icon">⚙</span>
+                        <span>Settings</span>
+                    </a>
+
+                    <a href="{{ url_for('auth.login') }}">
+                        <span class="dashboard-nav-icon">↪</span>
+                        <span>Logout</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- PROTECTION CARD -->
+            <div class="sidebar-protection">
+                <div class="sidebar-protection-icon">🛡️</div>
+
+                <div>
+                    <b>Think Before You Click</b>
+                    <span>Stay alert. Stay informed.</span>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- MAIN DASHBOARD -->
+        <main class="dashboard-main">
+
+            <!-- TOP BAR -->
+            <header class="dashboard-topbar">
+
+                <div class="dashboard-welcome">
+                    <span class="dashboard-mini-label">
+                        YOUR DIGITAL SAFETY SPACE
+                    </span>
+
+                    <h1>Welcome to RegionalGuard</h1>
+
+                    <p>
+                        Stay informed and make safer decisions
+                        when interacting with digital content.
+                    </p>
+                </div>
+
+                <div class="dashboard-top-actions">
+
+                    <div class="language-selector">
+                        <span>🌐</span>
+
+                        <select name="language" aria-label="Select language">
+                            <option value="English">English</option>
+                            <option value="Marathi">मराठी</option>
+                            <option value="Hindi">हिन्दी</option>
+                            <option value="Hinglish">Hinglish</option>
+                        </select>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="notification-btn"
+                        aria-label="Notifications">
+                        🔔
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="dashboard-user">
+                        <div class="dashboard-avatar">RG</div>
+
+                        <div class="dashboard-user-info">
+                            <b>RegionalGuard User</b>
+                            <span>Welcome back</span>
+                        </div>
+                    </div>
+
+                </div>
+            </header>
+
+            <!-- WELCOME BANNER -->
+            <section class="dashboard-hero">
+
+                <div class="dashboard-hero-content">
+
+                    <span class="dashboard-hero-label">
+                        🛡️ DIGITAL SAFETY STARTS HERE
+                    </span>
+
+                    <h2>
+                        Think Before You Click.
+                        <span>Stay One Step Ahead.</span>
+                    </h2>
+
+                    <p>
+                        Check suspicious messages, links, screenshots
+                        and news claims before trusting or sharing them.
+                    </p>
+
+                    <div class="dashboard-hero-actions">
+                        <a href="/check-message" class="btn">
+                            Start Checking →
+                        </a>
+
+                        <a href="/real-world-news" class="dashboard-hero-link">
+                            Verify News
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-hero-visual">
+                    <div class="dashboard-hero-shield">🛡️</div>
+                    <span class="hero-orbit hero-orbit-one"></span>
+                    <span class="hero-orbit hero-orbit-two"></span>
+                </div>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="dashboard-stats">
+
+                <div class="dashboard-stat">
+                    <div class="dashboard-stat-top">
+                        <div>
+                            <small>Total Scans</small>
+                            <h2>{{ total_scans|default(0) }}</h2>
+                            <span class="stat-change">All analyzed content</span>
+                        </div>
+                        <div class="dashboard-stat-icon">🔍</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-stat">
+                    <div class="dashboard-stat-top">
+                        <div>
+                            <small>High Risk</small>
+                            <h2>{{ high_risk|default(0) }}</h2>
+                            <span class="stat-change danger">Requires attention</span>
+                        </div>
+                        <div class="dashboard-stat-icon">⚠️</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-stat">
+                    <div class="dashboard-stat-top">
+                        <div>
+                            <small>Caution</small>
+                            <h2>{{ caution|default(0) }}</h2>
+                            <span class="stat-change warning">Needs verification</span>
+                        </div>
+                        <div class="dashboard-stat-icon">!</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-stat">
+                    <div class="dashboard-stat-top">
+                        <div>
+                            <small>Safe</small>
+                            <h2>{{ safe|default(0) }}</h2>
+                            <span class="stat-change safe">No major threats detected</span>
+                        </div>
+                        <div class="dashboard-stat-icon">✓</div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- DETECTION TOOLS -->
+            <section class="threat-detection-section">
+
+                <div class="section-title-row">
+                    <div>
+                        <span class="dashboard-mini-label">
+                            YOUR SECURITY TOOLS
+                        </span>
+
+                        <h2>Explore Detection Tools</h2>
+
+                        <p>
+                            Choose what you want to check.
+                            RegionalGuard helps identify suspicious
+                            patterns in digital content.
+                        </p>
+                    </div>
+
+                    <div class="ai-status">
+                        <span></span>
+                        Detection Tools Ready
+                    </div>
+                </div>
+
+                <div class="detection-bento">
+
+                    <!-- MESSAGE -->
+                    <div class="detection-card">
+                        <div class="detection-card-top">
+                            <div class="detection-icon">💬</div>
+                            <span class="detection-badge">TEXT</span>
+                        </div>
+
+                        <h3>Check a Message</h3>
+
+                        <p>
+                            Examine SMS, WhatsApp messages, job offers,
+                            lottery messages and other suspicious text.
+                        </p>
+
+                        <a href="/check-message" class="detection-action">
+                            Check Message →
+                        </a>
+                    </div>
+
+                    <!-- SCREENSHOT -->
+                    <div class="detection-card">
+                        <div class="detection-card-top">
+                            <div class="detection-icon">🖼️</div>
+                            <span class="detection-badge">OCR</span>
+                        </div>
+
+                        <h3>Scan a Screenshot</h3>
+
+                        <p>
+                            Extract text from screenshots using OCR
+                            and check the extracted content for
+                            suspicious patterns.
+                        </p>
+
+                        <a href="/screenshot-ocr" class="detection-action">
+                            Scan Screenshot →
+                        </a>
+                    </div>
+
+                    <!-- URL -->
+                    <div class="detection-card">
+                        <div class="detection-card-top">
+                            <div class="detection-icon">🔗</div>
+                            <span class="detection-badge">URL</span>
+                        </div>
+
+                        <h3>Check a URL</h3>
+
+                        <p>
+                            Examine links for suspicious keywords,
+                            URL patterns, domains and other
+                            risk indicators.
+                        </p>
+
+                        <a href="/check-url" class="detection-action">
+                            Check URL →
+                        </a>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- QUICK TEST AND RISK OVERVIEW -->
+            <section class="dashboard-lower-grid">
+
+                <!-- QUICK MESSAGE TEST -->
+                <div class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <div class="panel-icon">💬</div>
+
+                            <div>
+                                <h2>Quick Message Test</h2>
+                                <p>
+                                    Have a suspicious message?
+                                    Check it here.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form action="/analyze-message" method="POST">
+
+                        <textarea
+                            name="message"
+                            class="message-input"
+                            maxlength="5000"
+                            placeholder="Paste a suspicious message here..."
+                            required></textarea>
+
+                        <div class="test-options">
+                            <span>Automatic Detection</span>
+                            <span class="language-chip">English</span>
+                            <span class="language-chip">Marathi</span>
+                            <span class="language-chip">Hindi</span>
+                            <span class="language-chip">Hinglish</span>
+                        </div>
+
+                        <button type="submit" class="btn analyze-btn">
+                            Analyze Message →
+                        </button>
+
+                    </form>
+                </div>
+
+                <!-- RISK OVERVIEW -->
+                <div class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <div class="panel-icon">◉</div>
+
+                            <div>
+                                <h2>Risk Overview</h2>
+                                <p>Summary of your scan results</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="risk-gauge">
+                        <div class="gauge-circle">
+                            <div class="gauge-inner">
+                                <strong>{{ risk_score|default(0) }}%</strong>
+                                <span>Risk Score</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="risk-legend">
+
+                        <div>
+                            <span class="legend-dot high"></span>
+                            <span>High Risk</span>
+                            <b>{{ high_risk|default(0) }}</b>
+                        </div>
+
+                        <div>
+                            <span class="legend-dot medium"></span>
+                            <span>Caution</span>
+                            <b>{{ caution|default(0) }}</b>
+                        </div>
+
+                        <div>
+                            <span class="legend-dot safe"></span>
+                            <span>Safe</span>
+                            <b>{{ safe|default(0) }}</b>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ANALYTICS -->
+            <section class="dashboard-analytics-grid">
+
+                <!-- LANGUAGE DISTRIBUTION -->
+                <div class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <div class="panel-icon">🌐</div>
+
+                            <div>
+                                <h2>Language Distribution</h2>
+                                <p>Languages identified in your scans</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="language-bars">
+
+                        <div class="language-bar-row">
+                            <div>
+                                <span>English</span>
+                                <b>{{ english_percent|default(0) }}%</b>
+                            </div>
+                            <div class="bar">
+                                <span style="width: {{ english_percent|default(0) }}%;"></span>
+                            </div>
+                        </div>
+
+                        <div class="language-bar-row">
+                            <div>
+                                <span>Marathi</span>
+                                <b>{{ marathi_percent|default(0) }}%</b>
+                            </div>
+                            <div class="bar">
+                                <span style="width: {{ marathi_percent|default(0) }}%;"></span>
+                            </div>
+                        </div>
+
+                        <div class="language-bar-row">
+                            <div>
+                                <span>Hindi</span>
+                                <b>{{ hindi_percent|default(0) }}%</b>
+                            </div>
+                            <div class="bar">
+                                <span style="width: {{ hindi_percent|default(0) }}%;"></span>
+                            </div>
+                        </div>
+
+                        <div class="language-bar-row">
+                            <div>
+                                <span>Hinglish</span>
+                                <b>{{ hinglish_percent|default(0) }}%</b>
+                            </div>
+                            <div class="bar">
+                                <span style="width: {{ hinglish_percent|default(0) }}%;"></span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- THREAT CATEGORIES -->
+                <div class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <div class="panel-icon">⚠️</div>
+
+                            <div>
+                                <h2>Threat Categories</h2>
+                                <p>Common suspicious patterns identified</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="threat-category-list">
+
+                        <div class="category-item">
+                            <span>💳</span>
+                            <div>
+                                <b>Financial Scam</b>
+                                <small>Payment and banking threats</small>
+                            </div>
+                            <strong>{{ financial_scam_count|default(0) }}</strong>
+                        </div>
+
+                        <div class="category-item">
+                            <span>🔐</span>
+                            <div>
+                                <b>Credential Scam</b>
+                                <small>OTP, PIN and password requests</small>
+                            </div>
+                            <strong>{{ credential_scam_count|default(0) }}</strong>
+                        </div>
+
+                        <div class="category-item">
+                            <span>🎁</span>
+                            <div>
+                                <b>Lottery / Reward</b>
+                                <small>Prize and reward scams</small>
+                            </div>
+                            <strong>{{ lottery_reward_count|default(0) }}</strong>
+                        </div>
+
+                        <div class="category-item">
+                            <span>💼</span>
+                            <div>
+                                <b>Fake Job</b>
+                                <small>Suspicious job opportunities</small>
+                            </div>
+                            <strong>{{ fake_job_count|default(0) }}</strong>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- RECENT ACTIVITY -->
+            <section class="dashboard-panel recent-dashboard-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <div class="panel-icon">◷</div>
+
+                        <div>
+                            <h2>Recent Activity</h2>
+                            <p>A quick look at your latest scans</p>
+                        </div>
+                    </div>
+
+                    <a href="/history">View All →</a>
+
+                </div>
+
+                <div class="activity-table">
+
+                    <div class="activity-row activity-header">
+                        <span>Content</span>
+                        <span>Type</span>
+                        <span>Language</span>
+                        <span>Risk Level</span>
+                        <span>Score</span>
+                    </div>
+
+                    {% if scans is defined and scans %}
+
+                        {% for scan in scans[:6] %}
+
+                            <div class="activity-row">
+
+                                <span>
+                                    {% if scan["message"] %}
+                                        {{ scan["message"][:45] }}
+                                        {% if scan["message"]|length > 45 %}...{% endif %}
+                                    {% else %}
+                                        No content
+                                    {% endif %}
+                                </span>
+
+                                <span>
+                                    {{ scan["scan_type"] or "Scan" }}
+                                </span>
+
+                                <span>
+                                    {{ scan["language"] or "English" }}
+                                </span>
+
+                                <span>
+                                    {% if scan["risk_level"] == "High Risk" %}
+                                        <span class="risk-badge risk-high">High Risk</span>
+                                    {% elif scan["risk_level"] == "Caution" %}
+                                        <span class="risk-badge risk-medium">Caution</span>
+                                    {% else %}
+                                        <span class="risk-badge risk-safe">Safe</span>
+                                    {% endif %}
+                                </span>
+
+                                <span>
+                                    {{ scan["score"] if scan["score"] is not none else 0 }}
+                                </span>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="activity-row">
+                            <span>No scans yet</span>
+                            <span>—</span>
+                            <span>—</span>
+                            <span>—</span>
+                            <span>—</span>
+                        </div>
+
+                    {% endif %}
+
+                </div>
+            </section>
+
+            <!-- SAFETY REMINDER -->
+            <section class="dashboard-alert">
+
+                <div class="alert-icon">🛡️</div>
+
+                <div>
+                    <b>A Small Reminder for a Safer Digital Life</b>
+
+                    <p>
+                        Never share OTPs, passwords, PINs or banking
+                        information through suspicious messages or links.
+                        Verify important claims through reliable sources
+                        before trusting or forwarding them.
+                    </p>
+                </div>
+
+                <a href="/check-message">
+                    Check a Message →
+                </a>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <p>© RegionalGuard | Think Before You Click.</p>
+            </footer>
+
+        </main>
+
+    </div>
+</div>
+
+{% endblock %}

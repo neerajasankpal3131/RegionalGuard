@@ -1,0 +1,1163 @@
+{% extends "base.html" %}
+
+{% block public_content %}
+
+<style>
+
+/* =========================================================
+   REAL WORLD NEWS PAGE
+   ========================================================= */
+
+.news-page {
+    min-height: 100vh;
+    padding: 120px 24px 80px;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(99, 102, 241, 0.08),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(14, 165, 233, 0.08),
+            transparent 30%
+        ),
+        #f8fafc;
+}
+
+.news-container {
+    width: min(1250px, 100%);
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.news-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.news-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 14px;
+
+    border-radius: 999px;
+
+    background: rgba(79, 70, 229, 0.08);
+    border: 1px solid rgba(79, 70, 229, 0.15);
+
+    color: #4f46e5;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+
+    margin-bottom: 16px;
+}
+
+.news-header h1 {
+    margin: 0;
+
+    font-size: clamp(34px, 5vw, 56px);
+    line-height: 1.05;
+
+    font-weight: 900;
+    letter-spacing: -2px;
+
+    color: #111827;
+}
+
+.news-header p {
+    max-width: 720px;
+
+    margin: 16px auto 0;
+
+    color: #64748b;
+
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   VERIFICATION PROCESS
+   ========================================================= */
+
+.verification-process {
+    margin: 0 auto 42px;
+
+    padding: 30px;
+
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.96),
+            rgba(248,250,252,0.96)
+        );
+
+    border: 1px solid rgba(148,163,184,0.18);
+
+    box-shadow:
+        0 20px 60px rgba(15,23,42,0.07),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+.verification-process-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.verification-process-header h2 {
+    margin: 0;
+
+    font-size: 25px;
+    font-weight: 900;
+
+    color: #111827;
+    letter-spacing: -0.5px;
+}
+
+.verification-process-header p {
+    max-width: 650px;
+
+    margin: 10px auto 0;
+
+    color: #64748b;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.verification-steps {
+    display: grid;
+
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 14px;
+}
+
+.verification-step {
+    position: relative;
+
+    padding: 22px 18px;
+
+    border-radius: 20px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.verification-step:hover {
+    transform: translateY(-4px);
+
+    border-color: rgba(79,70,229,0.25);
+
+    box-shadow:
+        0 14px 30px rgba(15,23,42,0.08);
+}
+
+.verification-step-number {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    margin-bottom: 14px;
+
+    border-radius: 11px;
+
+    background: #eef2ff;
+    color: #4f46e5;
+
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.verification-step-icon {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.verification-step h3 {
+    margin: 0 0 8px;
+
+    font-size: 14px;
+    font-weight: 850;
+
+    color: #111827;
+}
+
+.verification-step p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.verification-disclaimer {
+    margin-top: 22px;
+
+    padding: 14px 17px;
+
+    border-radius: 14px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    color: #64748b;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+.verification-disclaimer strong {
+    color: #334155;
+}
+
+
+/* =========================================================
+   FILTERS
+   ========================================================= */
+
+.news-filters {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 18px;
+
+    padding: 18px;
+
+    margin-bottom: 30px;
+
+    border-radius: 22px;
+
+    background: rgba(255,255,255,0.92);
+
+    border: 1px solid #e5e7eb;
+
+    box-shadow:
+        0 12px 35px rgba(15,23,42,0.05);
+}
+
+.filter-group {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+}
+
+.filter-label {
+    color: #475569;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.filter-select {
+    min-width: 150px;
+
+    padding: 11px 14px;
+
+    border-radius: 12px;
+
+    border: 1px solid #dbe1ea;
+
+    background: #ffffff;
+
+    color: #1e293b;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    outline: none;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.filter-select:focus {
+    border-color: #6366f1;
+
+    box-shadow:
+        0 0 0 4px rgba(99,102,241,0.08);
+}
+
+
+/* =========================================================
+   NEWS GRID
+   ========================================================= */
+
+.news-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+.news-card {
+    overflow: hidden;
+
+    border-radius: 24px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    box-shadow:
+        0 15px 40px rgba(15,23,42,0.06);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.news-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 24px 55px rgba(15,23,42,0.11);
+}
+
+
+/* =========================================================
+   NEWS IMAGE
+   ========================================================= */
+
+.news-image-wrapper {
+    position: relative;
+
+    height: 190px;
+
+    overflow: hidden;
+
+    background: #eef2f7;
+}
+
+.news-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+.news-image-placeholder {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 42px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef2ff,
+            #f1f5f9
+        );
+}
+
+.news-status {
+    position: absolute;
+
+    top: 14px;
+    left: 14px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 7px 10px;
+
+    border-radius: 999px;
+
+    background: rgba(255,255,255,0.94);
+
+    backdrop-filter: blur(8px);
+
+    color: #b45309;
+
+    font-size: 10px;
+    font-weight: 900;
+
+    letter-spacing: 0.5px;
+
+    box-shadow:
+        0 5px 15px rgba(15,23,42,0.1);
+}
+
+
+/* =========================================================
+   NEWS CONTENT
+   ========================================================= */
+
+.news-content {
+    padding: 22px;
+}
+
+.news-source {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 10px;
+
+    color: #6366f1;
+
+    font-size: 11px;
+    font-weight: 850;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
+}
+
+.news-date {
+    color: #94a3b8;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    text-transform: none;
+
+    letter-spacing: 0;
+}
+
+.news-title {
+    margin: 0 0 10px;
+
+    color: #111827;
+
+    font-size: 18px;
+
+    line-height: 1.4;
+
+    font-weight: 850;
+}
+
+.news-description {
+    margin: 0 0 18px;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   ANALYZE BUTTON
+   ========================================================= */
+
+.news-analysis-form {
+    margin: 0;
+}
+
+.news-analysis-button {
+    width: 100%;
+
+    border: 0;
+
+    border-radius: 13px;
+
+    padding: 12px 16px;
+
+    background: #111827;
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 850;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.news-analysis-button:hover {
+    transform: translateY(-2px);
+
+    background: #4f46e5;
+
+    box-shadow:
+        0 10px 24px rgba(79,70,229,0.22);
+}
+
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.news-empty {
+    padding: 70px 25px;
+
+    text-align: center;
+
+    border-radius: 24px;
+
+    background: #ffffff;
+
+    border: 1px dashed #cbd5e1;
+}
+
+.news-empty-icon {
+    font-size: 42px;
+
+    margin-bottom: 14px;
+}
+
+.news-empty h3 {
+    margin: 0 0 8px;
+
+    color: #1e293b;
+
+    font-size: 20px;
+}
+
+.news-empty p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+    .verification-steps {
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+    .news-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+@media (max-width: 760px) {
+
+    .news-page {
+        padding: 100px 16px 60px;
+    }
+
+    .verification-process {
+        padding: 22px;
+
+        border-radius: 22px;
+    }
+
+    .verification-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .news-filters {
+        align-items: stretch;
+
+        flex-direction: column;
+    }
+
+    .filter-group {
+        width: 100%;
+    }
+
+    .filter-select {
+        width: 100%;
+    }
+
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+
+
+<!-- =========================================================
+     REAL WORLD NEWS PAGE
+     ========================================================= -->
+
+<div class="news-page">
+
+    <div class="news-container">
+
+
+        <!-- =====================================================
+             PAGE HEADER
+             ===================================================== -->
+
+        <div class="news-header">
+
+            <div class="news-badge">
+                📰 REAL-WORLD INTELLIGENCE
+            </div>
+
+            <h1>
+                Current News &amp; Claims
+            </h1>
+
+            <p>
+                Explore current news from trusted sources and use
+                RegionalGuard to analyze suspicious or potentially
+                misleading claims before sharing them.
+            </p>
+
+        </div>
+
+
+        <!-- =====================================================
+             HOW REGIONALGUARD VERIFIES NEWS
+             ===================================================== -->
+
+        <section class="verification-process">
+
+            <div class="verification-process-header">
+
+                <h2>
+                    🔎 How RegionalGuard Verifies News
+                </h2>
+
+                <p>
+                    RegionalGuard compares a selected claim with
+                    related current news coverage and provides
+                    evidence-based indicators to help you decide
+                    whether further verification is needed.
+                </p>
+
+            </div>
+
+
+            <div class="verification-steps">
+
+
+                <!-- STEP 1 -->
+
+                <div class="verification-step">
+
+                    <div class="verification-step-number">
+                        01
+                    </div>
+
+                    <div class="verification-step-icon">
+                        📰
+                    </div>
+
+                    <h3>
+                        Select a News Article
+                    </h3>
+
+                    <p>
+                        Choose a current article from the available
+                        news feed that you want to investigate.
+                    </p>
+
+                </div>
+
+
+                <!-- STEP 2 -->
+
+                <div class="verification-step">
+
+                    <div class="verification-step-number">
+                        02
+                    </div>
+
+                    <div class="verification-step-icon">
+                        🤖
+                    </div>
+
+                    <h3>
+                        Analyze the Claim
+                    </h3>
+
+                    <p>
+                        RegionalGuard examines the selected headline
+                        and description for suspicious or misleading
+                        patterns.
+                    </p>
+
+                </div>
+
+
+                <!-- STEP 3 -->
+
+                <div class="verification-step">
+
+                    <div class="verification-step-number">
+                        03
+                    </div>
+
+                    <div class="verification-step-icon">
+                        🔍
+                    </div>
+
+                    <h3>
+                        Find Related Coverage
+                    </h3>
+
+                    <p>
+                        Related current articles are searched to find
+                        independent coverage discussing the same topic.
+                    </p>
+
+                </div>
+
+
+                <!-- STEP 4 -->
+
+                <div class="verification-step">
+
+                    <div class="verification-step-number">
+                        04
+                    </div>
+
+                    <div class="verification-step-icon">
+                        ⚖️
+                    </div>
+
+                    <h3>
+                        Compare Sources
+                    </h3>
+
+                    <p>
+                        RegionalGuard compares available sources and
+                        calculates Source Agreement and Claim Match.
+                    </p>
+
+                </div>
+
+
+                <!-- STEP 5 -->
+
+                <div class="verification-step">
+
+                    <div class="verification-step-number">
+                        05
+                    </div>
+
+                    <div class="verification-step-icon">
+                        🛡️
+                    </div>
+
+                    <h3>
+                        View Verification Status
+                    </h3>
+
+                    <p>
+                        The result indicates whether the claim is
+                        supported, partially supported, or needs
+                        additional verification.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="verification-disclaimer">
+
+                <strong>Important:</strong>
+
+                RegionalGuard provides AI-assisted evidence based on
+                available news coverage. A “Supported” result does not
+                guarantee that every part of a claim is completely true.
+                Always confirm important information through official
+                or trusted sources.
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             FILTERS
+             ===================================================== -->
+
+        <form
+            method="GET"
+            action="{{ url_for('news_verification.real_world_news') }}"
+            class="news-filters"
+        >
+
+            <!-- CATEGORY -->
+
+            <div class="filter-group">
+
+                <span class="filter-label">
+                    Category
+                </span>
+
+                <select
+                    name="category"
+                    class="filter-select"
+                    onchange="this.form.submit()"
+                >
+
+                    <option
+                        value="general"
+                        {% if selected_category == "general" %}
+                        selected
+                        {% endif %}
+                    >
+                        General
+                    </option>
+
+                    <option
+                        value="business"
+                        {% if selected_category == "business" %}
+                        selected
+                        {% endif %}
+                    >
+                        Business
+                    </option>
+
+                    <option
+                        value="technology"
+                        {% if selected_category == "technology" %}
+                        selected
+                        {% endif %}
+                    >
+                        Technology
+                    </option>
+
+                    <option
+                        value="health"
+                        {% if selected_category == "health" %}
+                        selected
+                        {% endif %}
+                    >
+                        Health
+                    </option>
+
+                    <option
+                        value="science"
+                        {% if selected_category == "science" %}
+                        selected
+                        {% endif %}
+                    >
+                        Science
+                    </option>
+
+                    <option
+                        value="entertainment"
+                        {% if selected_category == "entertainment" %}
+                        selected
+                        {% endif %}
+                    >
+                        Entertainment
+                    </option>
+
+                    <option
+                        value="sports"
+                        {% if selected_category == "sports" %}
+                        selected
+                        {% endif %}
+                    >
+                        Sports
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- LANGUAGE -->
+
+            <div class="filter-group">
+
+                <span class="filter-label">
+                    Language
+                </span>
+
+                <select
+                    name="language"
+                    class="filter-select"
+                    onchange="this.form.submit()"
+                >
+
+                    <option
+                        value="en"
+                        {% if selected_language == "en" %}
+                        selected
+                        {% endif %}
+                    >
+                        English
+                    </option>
+
+                    <option
+                        value="mr"
+                        {% if selected_language == "mr" %}
+                        selected
+                        {% endif %}
+                    >
+                        मराठी
+                    </option>
+
+                    <option
+                        value="hi"
+                        {% if selected_language == "hi" %}
+                        selected
+                        {% endif %}
+                    >
+                        हिन्दी
+                    </option>
+
+                </select>
+
+            </div>
+
+        </form>
+
+
+        <!-- =====================================================
+             NEWS GRID
+             ===================================================== -->
+
+        {% if news %}
+
+        <div class="news-grid">
+
+            {% for article in news %}
+
+            <article class="news-card">
+
+
+                <!-- =================================================
+                     IMAGE
+                     ================================================= -->
+
+                <div class="news-image-wrapper">
+
+                    {% if article.urlToImage %}
+
+                    <img
+                        src="{{ article.urlToImage }}"
+                        alt="News article image"
+                        class="news-image"
+                        loading="lazy"
+                        onerror="
+                            this.style.display='none';
+                            this.nextElementSibling.style.display='flex';
+                        "
+                    >
+
+                    <div
+                        class="news-image-placeholder"
+                        style="display:none;"
+                    >
+                        📰
+                    </div>
+
+                    {% else %}
+
+                    <div class="news-image-placeholder">
+                        📰
+                    </div>
+
+                    {% endif %}
+
+
+                    <div class="news-status">
+                        NEEDS VERIFICATION
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     CONTENT
+                     ================================================= -->
+
+                <div class="news-content">
+
+
+                    <!-- SOURCE -->
+
+                    <div class="news-source">
+
+                        <span>
+
+                            {% if article.source and article.source.name %}
+
+                                {{ article.source.name }}
+
+                            {% else %}
+
+                                Unknown Source
+
+                            {% endif %}
+
+                        </span>
+
+
+                        {% if article.publishedAt %}
+
+                        <span class="news-date">
+                            {{ article.publishedAt[:10] }}
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- TITLE -->
+
+                    <h2 class="news-title">
+
+                        {{ article.title or "Untitled News Article" }}
+
+                    </h2>
+
+
+                    <!-- DESCRIPTION -->
+
+                    {% if article.description %}
+
+                    <p class="news-description">
+
+                        {{ article.description }}
+
+                    </p>
+
+                    {% else %}
+
+                    <p class="news-description">
+
+                        No description is available for this article.
+
+                    </p>
+
+                    {% endif %}
+
+
+                    <!-- =================================================
+                         ANALYZE FORM
+                         ================================================= -->
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('news_verification.analyze_news') }}"
+                        class="news-analysis-form"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="title"
+                            value="{{ article.title or '' }}"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="description"
+                            value="{{ article.description or '' }}"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="url"
+                            value="{{ article.url or '' }}"
+                        >
+
+
+                        <button
+                            type="submit"
+                            class="news-analysis-button"
+                        >
+
+                            🔍 Analyze with RegionalGuard →
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- =====================================================
+             EMPTY STATE
+             ===================================================== -->
+
+        <div class="news-empty">
+
+            <div class="news-empty-icon">
+                📰
+            </div>
+
+            <h3>
+                No News Found
+            </h3>
+
+            <p>
+                No current articles were found for the selected
+                category and language. Try another filter.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

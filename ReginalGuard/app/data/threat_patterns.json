@@ -1,0 +1,89 @@
+{
+    "urgency": [
+        "urgent",
+        "immediately",
+        "act now",
+        "right now",
+        "within 10 minutes",
+        "within 30 minutes",
+        "last chance"
+    ],
+
+    "financial": [
+        "bank account",
+        "bank details",
+        "upi",
+        "upi pin",
+        "payment",
+        "pay now",
+        "transfer money",
+        "send money",
+        "processing fee",
+        "refund"
+    ],
+
+    "credentials": [
+        "otp",
+        "one time password",
+        "pin",
+        "password",
+        "login details",
+        "verify your account",
+        "account verification",
+        "aadhaar",
+        "pan card"
+    ],
+
+    "lottery_reward": [
+        "lottery",
+        "lottery winner",
+        "you have won",
+        "congratulations",
+        "prize",
+        "reward",
+        "cash prize",
+        "lucky winner",
+        "claim your reward"
+    ],
+
+    "job_scam": [
+        "work from home",
+        "easy job",
+        "job offer",
+        "online job",
+        "part time job",
+        "earn money",
+        "daily income",
+        "high salary",
+        "registration fee"
+    ],
+
+    "government_scheme": [
+        "government scheme",
+        "government benefit",
+        "subsidy",
+        "benefit amount",
+        "scheme approved",
+        "claim benefit",
+        "government payment"
+    ],
+
+    "suspicious_link": [
+        "click here",
+        "click the link",
+        "verify here",
+        "claim here",
+        "open this link",
+        "http://",
+        "https://"
+    ],
+
+    "health_misinformation": [
+        "miracle cure",
+        "guaranteed cure",
+        "100% cure",
+        "instant cure",
+        "no side effects",
+        "secret treatment"
+    ]
+}

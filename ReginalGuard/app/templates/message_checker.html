@@ -1,0 +1,1206 @@
+{% extends "base.html" %}
+
+{% block public_content %}
+
+<style>
+
+/* ============================================================
+   MESSAGE CHECKER PAGE
+============================================================ */
+
+.message-checker-page {
+    min-height: calc(100vh - 74px);
+    background: #f5f7fb;
+    padding: 35px;
+}
+
+.message-checker-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.checker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.checker-title h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 800;
+    color: #111827;
+}
+
+.checker-title p {
+    margin: 8px 0 0;
+    color: #6b7280;
+    font-size: 15px;
+}
+
+.ai-online {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #16a34a;
+}
+
+.online-dot {
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px rgba(34,197,94,0.12);
+}
+
+
+/* ============================================================
+   MAIN GRID
+============================================================ */
+
+.checker-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 0.7fr;
+    gap: 24px;
+}
+
+
+/* ============================================================
+   MAIN CARD
+============================================================ */
+
+.checker-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 12px 35px rgba(15,23,42,0.06);
+}
+
+.card-title {
+    margin-bottom: 22px;
+}
+
+.card-title h2 {
+    margin: 0;
+    font-size: 21px;
+    color: #111827;
+}
+
+.card-title p {
+    margin: 7px 0 0;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   AUTO LANGUAGE DETECTION
+============================================================ */
+
+.auto-language-section {
+    margin-bottom: 20px;
+}
+
+.auto-language-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 15px;
+    border: 1px solid #e5e7eb;
+    border-radius: 13px;
+    background: #f8fafc;
+}
+
+.auto-language-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.auto-language-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #eef2ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.auto-language-text strong {
+    display: block;
+    color: #374151;
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+.auto-language-text span {
+    color: #9ca3af;
+    font-size: 11px;
+}
+
+.detected-language {
+    padding: 7px 11px;
+    border-radius: 9px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    color: #4f46e5;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   MESSAGE TEXTAREA
+============================================================ */
+
+.message-section {
+    position: relative;
+}
+
+.message-section label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #374151;
+}
+
+.message-textarea {
+    width: 100%;
+    min-height: 270px;
+    resize: vertical;
+    border: 1px solid #dfe3e8;
+    border-radius: 16px;
+    padding: 17px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #111827;
+    background: #fbfcfe;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.message-textarea:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.08);
+}
+
+.message-textarea::placeholder {
+    color: #9ca3af;
+}
+
+
+/* ============================================================
+   CHARACTER COUNT
+============================================================ */
+
+.textarea-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 9px;
+}
+
+.character-count {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.clear-button {
+    border: none;
+    background: transparent;
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.clear-button:hover {
+    color: #dc2626;
+}
+
+
+/* ============================================================
+   SAMPLE MESSAGES
+============================================================ */
+
+.samples-section {
+    margin-top: 22px;
+}
+
+.samples-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #374151;
+    margin-bottom: 10px;
+}
+
+.sample-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.sample-button {
+    border: 1px solid #e5e7eb;
+    background: #f8fafc;
+    color: #4b5563;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.sample-button:hover {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+    color: #4338ca;
+}
+
+
+/* ============================================================
+   ANALYZE BUTTON
+============================================================ */
+
+.analyze-button {
+    width: 100%;
+    margin-top: 24px;
+    padding: 15px;
+    border: none;
+    border-radius: 13px;
+    background: #111827;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.analyze-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(17,24,39,0.18);
+}
+
+.analyze-button:active {
+    transform: translateY(0);
+}
+
+
+/* ============================================================
+   RIGHT INFORMATION CARD
+============================================================ */
+
+.help-card {
+    background: #111827;
+    color: #ffffff;
+    border-radius: 24px;
+    padding: 26px;
+    height: fit-content;
+}
+
+.help-card h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.help-card > p {
+    margin: 10px 0 24px;
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.help-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.help-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.help-item strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.help-item span {
+    color: #cbd5e1;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   SUPPORTED LANGUAGES
+============================================================ */
+
+.languages-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 22px;
+    padding: 23px;
+    margin-top: 20px;
+}
+
+.languages-card h3 {
+    margin: 0 0 15px;
+    font-size: 16px;
+    color: #111827;
+}
+
+.language-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.language-tag {
+    padding: 8px 11px;
+    border-radius: 9px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 900px) {
+
+    .checker-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .message-checker-page {
+        padding: 20px 15px;
+    }
+
+    .checker-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .checker-title h1 {
+        font-size: 27px;
+    }
+
+    .checker-card {
+        padding: 22px;
+    }
+
+    .message-textarea {
+        min-height: 230px;
+    }
+
+    .auto-language-box {
+        align-items: flex-start;
+    }
+
+    .detected-language {
+        margin-top: 2px;
+    }
+
+}
+
+</style>
+
+
+<div class="message-checker-page">
+
+    <div class="message-checker-container">
+
+
+        <!-- ====================================================
+             HEADER
+        ===================================================== -->
+
+        <div class="checker-header">
+
+            <div class="checker-title">
+
+                <h1>Check Message</h1>
+
+                <p>
+                    Analyze suspicious messages using RegionalGuard AI.
+                </p>
+
+            </div>
+
+            <div class="ai-online">
+
+                <span class="online-dot"></span>
+
+                AI Detection Online
+
+            </div>
+
+        </div>
+
+
+        <!-- ====================================================
+             MAIN GRID
+        ===================================================== -->
+
+        <div class="checker-grid">
+
+
+            <!-- =================================================
+                 MESSAGE ANALYSIS CARD
+            ================================================== -->
+
+            <div class="checker-card">
+
+                <div class="card-title">
+
+                    <h2>Message Analysis</h2>
+
+                    <p>
+                        Enter your message and RegionalGuard will
+                        automatically detect the language and analyze it.
+                    </p>
+
+                </div>
+
+
+                <!-- =============================================
+                     AUTOMATIC LANGUAGE DETECTION
+                ============================================== -->
+
+                <div class="auto-language-section">
+
+                    <div class="auto-language-box">
+
+                        <div class="auto-language-left">
+
+                            <div class="auto-language-icon">
+                                🌐
+                            </div>
+
+                            <div class="auto-language-text">
+
+                                <strong>
+                                    Automatic Language Detection
+                                </strong>
+
+                                <span>
+                                    Language is detected automatically from your message.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="detected-language"
+                            id="detectedLanguage"
+                        >
+                            Waiting for message
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =============================================
+                     MESSAGE
+                ============================================== -->
+
+                <div class="message-section">
+
+                    <label for="messageText">
+                        Enter or Paste Message
+                    </label>
+
+                    <textarea
+                        id="messageText"
+                        class="message-textarea"
+                        maxlength="5000"
+                        placeholder="Paste a suspicious message here..."
+                    ></textarea>
+
+
+                    <div class="textarea-footer">
+
+                        <span
+                            class="character-count"
+                            id="characterCount"
+                        >
+                            0 / 5000 characters
+                        </span>
+
+                        <button
+                            type="button"
+                            class="clear-button"
+                            onclick="clearMessage()"
+                        >
+                            Clear
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =============================================
+                     SAMPLE MESSAGES
+                ============================================== -->
+
+                <div class="samples-section">
+
+                    <div class="samples-title">
+                        Try a Sample
+                    </div>
+
+                    <div class="sample-buttons">
+
+                        <button
+                            type="button"
+                            class="sample-button"
+                            onclick="loadSample('lottery')"
+                        >
+                            Lottery Scam
+                        </button>
+
+                        <button
+                            type="button"
+                            class="sample-button"
+                            onclick="loadSample('job')"
+                        >
+                            Job Offer
+                        </button>
+
+                        <button
+                            type="button"
+                            class="sample-button"
+                            onclick="loadSample('government')"
+                        >
+                            Government Scheme
+                        </button>
+
+                        <button
+                            type="button"
+                            class="sample-button"
+                            onclick="loadSample('health')"
+                        >
+                            Health Info
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =============================================
+                     ANALYZE BUTTON
+                ============================================== -->
+
+                <button
+                    type="button"
+                    class="analyze-button"
+                    onclick="analyzeMessage()"
+                >
+                    Analyze Message
+                </button>
+
+            </div>
+
+
+            <!-- =================================================
+                 RIGHT SIDE
+            ================================================== -->
+
+            <div>
+
+
+                <!-- HELP CARD -->
+
+                <div class="help-card">
+
+                    <h3>
+                        How RegionalGuard Helps
+                    </h3>
+
+                    <p>
+                        Our system analyzes message patterns
+                        and identifies potential scam indicators.
+                    </p>
+
+
+                    <div class="help-item">
+
+                        <div class="help-icon">
+                            🛡️
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Scam Detection
+                            </strong>
+
+                            <span>
+                                Identifies suspicious patterns
+                                commonly found in scam messages.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="help-item">
+
+                        <div class="help-icon">
+                            🌐
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Regional Languages
+                            </strong>
+
+                            <span>
+                                Automatically detects English,
+                                Marathi, Hindi and Hinglish messages.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="help-item">
+
+                        <div class="help-icon">
+                            📊
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Risk Analysis
+                            </strong>
+
+                            <span>
+                                Generates a risk score and
+                                classifies the message.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="help-item">
+
+                        <div class="help-icon">
+                            💡
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Explainable Results
+                            </strong>
+
+                            <span>
+                                Shows why a message was
+                                considered suspicious.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUPPORTED LANGUAGES -->
+
+                <div class="languages-card">
+
+                    <h3>
+                        Supported Languages
+                    </h3>
+
+                    <div class="language-tags">
+
+                        <span class="language-tag">
+                            English
+                        </span>
+
+                        <span class="language-tag">
+                            मराठी
+                        </span>
+
+                        <span class="language-tag">
+                            हिन्दी
+                        </span>
+
+                        <span class="language-tag">
+                            Hinglish
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+
+<script>
+
+/* ============================================================
+   ELEMENTS
+============================================================ */
+
+const messageText =
+    document.getElementById("messageText");
+
+const characterCount =
+    document.getElementById("characterCount");
+
+const detectedLanguage =
+    document.getElementById("detectedLanguage");
+
+
+/* ============================================================
+   AUTOMATIC LANGUAGE DETECTION
+============================================================ */
+
+function detectLanguageLive(text) {
+
+    const value = text.trim();
+
+    if (value === "") {
+
+        return "Waiting for message";
+
+    }
+
+
+    /* --------------------------------------------
+       DEVANAGARI DETECTION
+    -------------------------------------------- */
+
+    const devanagariMatches =
+        value.match(/[\u0900-\u097F]/g);
+
+    const devanagariCount =
+        devanagariMatches
+            ? devanagariMatches.length
+            : 0;
+
+
+    /* --------------------------------------------
+       MARATHI PATTERNS
+    -------------------------------------------- */
+
+    const marathiPatterns = [
+        "आहे",
+        "आणि",
+        "तुम्ही",
+        "तुमचा",
+        "तुमचे",
+        "कृपया",
+        "पैसे",
+        "बक्षीस",
+        "लॉटरी",
+        "खाते",
+        "शासन",
+        "सरकार",
+        "योजना",
+        "तुम्हाला",
+        "मिळाले"
+    ];
+
+
+    /* --------------------------------------------
+       HINDI PATTERNS
+    -------------------------------------------- */
+
+    const hindiPatterns = [
+        "है",
+        "और",
+        "आप",
+        "आपका",
+        "आपके",
+        "कृपया",
+        "पैसे",
+        "इनाम",
+        "लॉटरी",
+        "खाता",
+        "सरकार",
+        "योजना",
+        "आपको",
+        "मिला"
+    ];
+
+
+    if (devanagariCount > 0) {
+
+        let marathiScore = 0;
+
+        let hindiScore = 0;
+
+
+        marathiPatterns.forEach(
+            function (pattern) {
+
+                if (value.includes(pattern)) {
+
+                    marathiScore++;
+
+                }
+
+            }
+        );
+
+
+        hindiPatterns.forEach(
+            function (pattern) {
+
+                if (value.includes(pattern)) {
+
+                    hindiScore++;
+
+                }
+
+            }
+        );
+
+
+        if (marathiScore > hindiScore) {
+
+            return "Marathi";
+
+        }
+
+
+        if (hindiScore > marathiScore) {
+
+            return "Hindi";
+
+        }
+
+
+        return "Hindi";
+
+    }
+
+
+    /* --------------------------------------------
+       HINGLISH PATTERNS
+    -------------------------------------------- */
+
+    const hinglishPatterns = [
+        "aap",
+        "apka",
+        "apko",
+        "hai",
+        "hain",
+        "karo",
+        "karna",
+        "milega",
+        "mil gaya",
+        "paisa",
+        "paise",
+        "account",
+        "otp",
+        "bhejo",
+        "turant",
+        "abhi",
+        "nahi",
+        "kyu",
+        "kyon",
+        "job",
+        "lottery",
+        "inaam",
+        "sarkar"
+    ];
+
+
+    const lowerText =
+        value.toLowerCase();
+
+
+    let hinglishScore = 0;
+
+
+    hinglishPatterns.forEach(
+        function (pattern) {
+
+            const regex =
+                new RegExp(
+                    "\\b" +
+                    pattern.replace(
+                        /[.*+?^${}()|[\]\\]/g,
+                        "\\$&"
+                    ) +
+                    "\\b",
+                    "i"
+                );
+
+            if (regex.test(lowerText)) {
+
+                hinglishScore++;
+
+            }
+
+        }
+    );
+
+
+    if (hinglishScore >= 2) {
+
+        return "Hinglish";
+
+    }
+
+
+    /* --------------------------------------------
+       DEFAULT
+    -------------------------------------------- */
+
+    return "English";
+
+}
+
+
+/* ============================================================
+   UPDATE LANGUAGE DISPLAY
+============================================================ */
+
+function updateDetectedLanguage() {
+
+    const language =
+        detectLanguageLive(
+            messageText.value
+        );
+
+    detectedLanguage.textContent =
+        language;
+
+}
+
+
+/* ============================================================
+   CHARACTER COUNTER + LANGUAGE DETECTION
+============================================================ */
+
+messageText.addEventListener(
+    "input",
+    function () {
+
+        const length =
+            messageText.value.length;
+
+        characterCount.textContent =
+            length +
+            " / 5000 characters";
+
+
+        updateDetectedLanguage();
+
+    }
+);
+
+
+/* ============================================================
+   CLEAR MESSAGE
+============================================================ */
+
+function clearMessage() {
+
+    messageText.value = "";
+
+    characterCount.textContent =
+        "0 / 5000 characters";
+
+    detectedLanguage.textContent =
+        "Waiting for message";
+
+    messageText.focus();
+
+}
+
+
+/* ============================================================
+   SAMPLE MESSAGES
+============================================================ */
+
+function loadSample(type) {
+
+    const samples = {
+
+        lottery:
+            "Congratulations! तुम्हाला ₹10 लाख जिंकण्याची संधी मिळाली आहे. Claim your prize now by sending your OTP and bank details. Limited time offer!",
+
+        job:
+            "Work from home and earn ₹5000 daily! No experience required. Send your registration fee now to confirm your job. Limited vacancies!",
+
+        government:
+            "सरकारी योजनेअंतर्गत तुम्हाला ₹50,000 मिळणार आहेत. लाभ मिळवण्यासाठी तुमचे OTP आणि bank details त्वरित पाठवा.",
+
+        health:
+            "This health message provides general information. Please consult a qualified doctor or healthcare professional for medical advice."
+
+    };
+
+
+    messageText.value =
+        samples[type] || "";
+
+
+    characterCount.textContent =
+        messageText.value.length +
+        " / 5000 characters";
+
+
+    updateDetectedLanguage();
+
+}
+
+
+/* ============================================================
+   ANALYZE MESSAGE
+============================================================ */
+
+function analyzeMessage() {
+
+    const message =
+        messageText.value.trim();
+
+
+    /* --------------------------------------------
+       VALIDATION
+    -------------------------------------------- */
+
+    if (message === "") {
+
+        alert(
+            "Please enter or paste a message before analyzing."
+        );
+
+        messageText.focus();
+
+        return;
+
+    }
+
+
+    /* --------------------------------------------
+       STORE MESSAGE
+       (BACKUP FOR RESULT PAGE)
+    -------------------------------------------- */
+
+    sessionStorage.setItem(
+        "regionalguardMessage",
+        message
+    );
+
+
+    /* --------------------------------------------
+       CREATE FORM
+       SEND MESSAGE TO FLASK
+    -------------------------------------------- */
+
+    const form =
+        document.createElement("form");
+
+    form.method = "POST";
+
+    form.action = "/analyze-message";
+
+
+    /* --------------------------------------------
+       MESSAGE FIELD
+    -------------------------------------------- */
+
+    const messageInput =
+        document.createElement("input");
+
+    messageInput.type = "hidden";
+
+    messageInput.name = "message";
+
+    messageInput.value = message;
+
+
+    /* --------------------------------------------
+       ADD MESSAGE TO FORM
+    -------------------------------------------- */
+
+    form.appendChild(
+        messageInput
+    );
+
+
+    document.body.appendChild(
+        form
+    );
+
+
+    /* --------------------------------------------
+       SUBMIT TO PYTHON
+    -------------------------------------------- */
+
+    form.submit();
+
+}
+
+</script>
+
+{% endblock %}

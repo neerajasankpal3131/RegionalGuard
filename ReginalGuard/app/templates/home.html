@@ -1,0 +1,386 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+RegionalGuard - Think Before You Click
+{% endblock %}
+
+{% block public_content %}
+
+<!-- =====================================================
+     NAVIGATION BAR
+===================================================== -->
+
+<header class="public-nav">
+
+    <div class="brand">
+        <span class="shield">RG</span>
+        <b>RegionalGuard</b>
+    </div>
+
+    <nav>
+
+        <a href="{{ url_for('home') }}">Home</a>
+
+        <a href="{{ url_for('features') }}">Features</a>
+
+        <a href="{{ url_for('how') }}">How It Works</a>
+
+        <a href="{{ url_for('about') }}">About</a>
+
+        <a href="{{ url_for('contact') }}">Contact</a>
+
+        <a href="{{ url_for('auth.login') }}">Login</a>
+
+        <a class="btn small"
+           href="{{ url_for('auth.signup') }}">
+            Get Started
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- =====================================================
+     HERO SECTION
+===================================================== -->
+
+<section class="hero">
+
+    <div class="hero-copy">
+
+        <span class="pill">
+            🛡️ Rule-Based Detection • Regional Language Support
+        </span>
+
+        <h1>
+            Think Before
+            <span>You Click.</span>
+        </h1>
+
+        <p>
+            Detect suspicious messages, potential scams and
+            misinformation in Marathi, Hindi, English and
+            commonly used code-mixed languages.
+        </p>
+
+        <p class="hero-subtext">
+            Helping you make safer digital decisions for
+            yourself, your family and your community.
+        </p>
+
+        <div class="hero-actions">
+
+            <a class="btn"
+               href="{{ url_for('auth.signup') }}">
+                Get Started →
+            </a>
+
+            <a class="btn ghost"
+               href="{{ url_for('how') }}">
+                ◉ How It Works
+            </a>
+
+        </div>
+
+
+        <!-- HERO FEATURE BADGES -->
+
+        <div class="hero-badges">
+
+            <div class="hero-badge">
+                <span>🛡️</span>
+                <b>Detect Scams</b>
+            </div>
+
+            <div class="hero-badge">
+                <span>🌐</span>
+                <b>Regional Languages</b>
+            </div>
+
+            <div class="hero-badge">
+                <span>🔎</span>
+                <b>Rule-Based Checks</b>
+            </div>
+
+            <div class="hero-badge">
+                <span>✓</span>
+                <b>Easy to Use</b>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- HERO VISUAL -->
+
+    <div class="hero-art">
+
+        <div class="big-shield">
+            ✓
+        </div>
+
+        <div class="floating-card message-card">
+
+            <div class="card-icon">
+                ⚠️
+            </div>
+
+            <div>
+                <small>Example Risk Indicator</small>
+                <b>Suspicious Patterns Found</b>
+            </div>
+
+        </div>
+
+        <div class="floating-card safe-card">
+
+            🛡️
+
+            <span>Stay Alert</span>
+
+        </div>
+
+        <div class="floating-card language-card">
+
+            🌐
+
+            <span>मराठी • हिंदी • English</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     HOME INTRODUCTION SECTION
+===================================================== -->
+
+<section class="home-intro">
+
+    <div class="section-heading">
+
+        <span class="pill">
+            Stay Safe Online
+        </span>
+
+        <h2>
+            Your First Line of Digital Protection
+        </h2>
+
+        <p>
+            RegionalGuard helps you understand suspicious
+            messages before you click, share or trust them.
+        </p>
+
+    </div>
+
+
+    <!-- INTRODUCTION CARDS -->
+
+    <div class="intro-cards">
+
+
+        <!-- CARD 1 -->
+
+        <div class="intro-card">
+
+            <div class="intro-icon">
+                🛡️
+            </div>
+
+            <h3>
+                Check Before You Trust
+            </h3>
+
+            <p>
+                Analyze suspicious messages and identify
+                common scam and misinformation patterns.
+            </p>
+
+        </div>
+
+
+        <!-- CARD 2 -->
+
+        <div class="intro-card">
+
+            <div class="intro-icon">
+                🌐
+            </div>
+
+            <h3>
+                Built for Indian Languages
+            </h3>
+
+            <p>
+                Designed for Marathi, Hindi, English and
+                commonly used code-mixed communication.
+            </p>
+
+        </div>
+
+
+        <!-- CARD 3 -->
+
+        <div class="intro-card">
+
+            <div class="intro-icon">
+                🔎
+            </div>
+
+            <h3>
+                Rule-Based Detection
+            </h3>
+
+            <p>
+                Uses predefined detection rules and
+                text-processing techniques to identify
+                suspicious patterns and provide risk assessments.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FINAL CALL TO ACTION
+===================================================== -->
+
+<section class="final-cta">
+
+    <div>
+
+        <span class="pill">
+            Stay Alert. Stay Safe.
+        </span>
+
+        <h2>
+            Think Before You Click.
+        </h2>
+
+        <p>
+            Let RegionalGuard help you check suspicious
+            messages before you trust them.
+        </p>
+
+        <a class="btn"
+           href="{{ url_for('auth.signup') }}">
+            Start Protecting Yourself →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+
+    <!-- FOOTER BRAND -->
+
+    <div class="footer-brand">
+
+        <span class="shield">
+            RG
+        </span>
+
+        <b>
+            RegionalGuard
+        </b>
+
+    </div>
+
+
+    <p>
+        Digital awareness and protection against
+        scams and misinformation.
+    </p>
+
+
+    <!-- FOOTER ICON NAVIGATION -->
+
+    <div class="footer-links">
+
+        <a href="{{ url_for('home') }}"
+           class="footer-link">
+
+            <span class="footer-link-icon">⌂</span>
+
+            <span>Home</span>
+
+        </a>
+
+
+        <a href="{{ url_for('features') }}"
+           class="footer-link">
+
+            <span class="footer-link-icon">✦</span>
+
+            <span>Features</span>
+
+        </a>
+
+
+        <a href="{{ url_for('how') }}"
+           class="footer-link">
+
+            <span class="footer-link-icon">⇄</span>
+
+            <span>How It Works</span>
+
+        </a>
+
+
+        <a href="{{ url_for('about') }}"
+           class="footer-link">
+
+            <span class="footer-link-icon">ⓘ</span>
+
+            <span>About</span>
+
+        </a>
+
+
+        <a href="{{ url_for('contact') }}"
+           class="footer-link">
+
+            <span class="footer-link-icon">✉</span>
+
+            <span>Contact</span>
+
+        </a>
+
+
+        <a href="{{ url_for('auth.login') }}"
+           class="footer-link">
+
+            <span class="footer-link-icon">↗</span>
+
+            <span>Login</span>
+
+        </a>
+
+    </div>
+
+
+    <!-- COPYRIGHT -->
+
+    <p class="copyright">
+        © 2026 RegionalGuard. All rights reserved.
+    </p>
+
+</footer>
+
+{% endblock %}

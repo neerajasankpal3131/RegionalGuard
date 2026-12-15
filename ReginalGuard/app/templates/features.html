@@ -1,0 +1,369 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+RegionalGuard - Features
+{% endblock %}
+
+{% block public_content %}
+
+<!-- =====================================================
+     NAVIGATION BAR
+===================================================== -->
+
+<header class="public-nav">
+
+    <div class="brand">
+        <span class="shield">RG</span>
+        <b>RegionalGuard</b>
+    </div>
+
+    <nav>
+
+        <a href="{{ url_for('home') }}">Home</a>
+
+        <a href="{{ url_for('features') }}">Features</a>
+
+        <a href="{{ url_for('how') }}">How It Works</a>
+
+        <a href="{{ url_for('about') }}">About</a>
+
+        <a href="{{ url_for('contact') }}">Contact</a>
+
+        <a href="{{ url_for('auth.login') }}">Login</a>
+
+        <a class="btn small"
+           href="{{ url_for('auth.signup') }}">
+            Get Started
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- =====================================================
+     FEATURES PAGE HERO
+===================================================== -->
+
+<section class="page-hero">
+
+    <span class="pill">
+        🛡️ Powerful Protection
+    </span>
+
+    <h1>
+        Everything You Need to
+        <span>Stay Safe</span>
+    </h1>
+
+    <p>
+        Explore the tools and features of RegionalGuard.
+        Analyze suspicious messages, screenshots and links
+        using rule-based detection and text-processing
+        techniques.
+    </p>
+
+</section>
+
+
+<!-- =====================================================
+     FEATURES SECTION
+===================================================== -->
+
+<section class="feature-page">
+
+    <div class="feature-large-grid">
+
+
+        <!-- FEATURE 1 -->
+
+        <div class="feature-page-card">
+
+            <div class="feature-big-icon">
+                🌐
+            </div>
+
+            <h2>
+                Regional Language Support
+            </h2>
+
+            <p>
+                Analyze messages written in Marathi, Hindi,
+                English and commonly used code-mixed
+                languages such as Hinglish and Manglish.
+            </p>
+
+            <span class="feature-tag">
+                Marathi • Hindi • English
+            </span>
+
+        </div>
+
+
+        <!-- FEATURE 2 -->
+
+        <div class="feature-page-card">
+
+            <div class="feature-big-icon">
+                🔎
+            </div>
+
+            <h2>
+                Rule-Based Scam Detection
+            </h2>
+
+            <p>
+                Analyze suspicious messages using predefined
+                rules, keywords and text-processing techniques
+                to identify common scam patterns, fake offers
+                and misleading content.
+            </p>
+
+            <span class="feature-tag">
+                Pattern Analysis
+            </span>
+
+        </div>
+
+
+        <!-- FEATURE 3 -->
+
+        <div class="feature-page-card">
+
+            <div class="feature-big-icon">
+                📸
+            </div>
+
+            <h2>
+                Screenshot OCR
+            </h2>
+
+            <p>
+                Upload screenshots of suspicious WhatsApp,
+                SMS or social media messages. OCR extracts
+                the text so it can be checked further.
+            </p>
+
+            <span class="feature-tag">
+                Image Text Extraction
+            </span>
+
+        </div>
+
+
+        <!-- FEATURE 4 -->
+
+        <div class="feature-page-card">
+
+            <div class="feature-big-icon">
+                🔗
+            </div>
+
+            <h2>
+                URL Analysis
+            </h2>
+
+            <p>
+                Check suspicious website links and identify
+                common indicators associated with phishing,
+                fake websites and online scams.
+            </p>
+
+            <span class="feature-tag">
+                Link Analysis
+            </span>
+
+        </div>
+
+
+        <!-- FEATURE 5 -->
+
+        <div class="feature-page-card">
+
+            <div class="feature-big-icon">
+                📊
+            </div>
+
+            <h2>
+                Risk Assessment
+            </h2>
+
+            <p>
+                View an understandable risk assessment
+                for analyzed content, helping users recognise
+                potentially suspicious messages and decide
+                when to be cautious.
+            </p>
+
+            <span class="feature-tag">
+                Risk Assessment
+            </span>
+
+        </div>
+
+
+        <!-- FEATURE 6 -->
+
+        <div class="feature-page-card">
+
+            <div class="feature-big-icon">
+                💡
+            </div>
+
+            <h2>
+                Clear Explanations
+            </h2>
+
+            <p>
+                View important indicators behind detection
+                results and understand why a message may
+                have been identified as suspicious.
+            </p>
+
+            <span class="feature-tag">
+                Transparent Results
+            </span>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FINAL CALL TO ACTION
+===================================================== -->
+
+<section class="final-cta">
+
+    <span class="pill">
+        Stay Alert. Stay Safe.
+    </span>
+
+    <h2>
+        Check Before You Trust.
+    </h2>
+
+    <p>
+        Take a moment to analyze suspicious digital content
+        before clicking, sharing or trusting it.
+    </p>
+
+    <a class="btn"
+       href="{{ url_for('auth.signup') }}">
+        Get Started →
+    </a>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+
+    <!-- FOOTER BRAND -->
+
+    <div class="footer-brand">
+
+        <span class="shield">
+            RG
+        </span>
+
+        <b>
+            RegionalGuard
+        </b>
+
+    </div>
+
+
+    <!-- FOOTER DESCRIPTION -->
+
+    <p>
+        Digital awareness and protection against
+        scams and misinformation.
+    </p>
+
+
+    <!-- FOOTER ICON NAVIGATION -->
+
+    <div class="footer-links">
+
+
+        <a href="{{ url_for('home') }}"
+           class="footer-link">
+
+            <span class="footer-link-icon">⌂</span>
+
+            <span>Home</span>
+
+        </a>
+
+
+        <a href="{{ url_for('features') }}"
+           class="footer-link">
+
+            <span class="footer-link-icon">✦</span>
+
+            <span>Features</span>
+
+        </a>
+
+
+        <a href="{{ url_for('how') }}"
+           class="footer-link">
+
+            <span class="footer-link-icon">⇄</span>
+
+            <span>How It Works</span>
+
+        </a>
+
+
+        <a href="{{ url_for('about') }}"
+           class="footer-link">
+
+            <span class="footer-link-icon">ⓘ</span>
+
+            <span>About</span>
+
+        </a>
+
+
+        <a href="{{ url_for('contact') }}"
+           class="footer-link">
+
+            <span class="footer-link-icon">✉</span>
+
+            <span>Contact</span>
+
+        </a>
+
+
+        <a href="{{ url_for('auth.login') }}"
+           class="footer-link">
+
+            <span class="footer-link-icon">↗</span>
+
+            <span>Login</span>
+
+        </a>
+
+
+    </div>
+
+
+    <!-- COPYRIGHT -->
+
+    <p class="copyright">
+        © 2026 RegionalGuard. All rights reserved.
+    </p>
+
+</footer>
+
+{% endblock %}

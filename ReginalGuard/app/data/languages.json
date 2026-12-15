@@ -1,0 +1,21 @@
+{
+    "default_language": "English",
+    "supported_languages": [
+        {
+            "code": "en",
+            "name": "English"
+        },
+        {
+            "code": "mr",
+            "name": "Marathi"
+        },
+        {
+            "code": "hi",
+            "name": "Hindi"
+        },
+        {
+            "code": "hinglish",
+            "name": "Hinglish"
+        }
+    ]
+}

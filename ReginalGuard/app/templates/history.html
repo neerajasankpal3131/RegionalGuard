@@ -1,0 +1,502 @@
+
+{% extends "base.html" %}
+
+{% block title %}RegionalGuard | Scan History{% endblock %}
+
+{% block public_content %}
+
+<div class="dashboard-page history-page">
+
+    <!-- MAIN CONTENT WITHOUT SIDEBAR -->
+    <main class="dashboard-main" style="width:100%; max-width:1600px; margin:0 auto; padding:30px 40px;">
+
+        <!-- TOP BAR -->
+        <header class="dashboard-topbar">
+
+            <div class="dashboard-welcome">
+
+                <span class="dashboard-mini-label">
+                    YOUR DIGITAL SAFETY SPACE
+                </span>
+
+                <h1>Scan History</h1>
+
+                <p>
+                    Review your previous RegionalGuard scans
+                    and stay informed about detected risks.
+                </p>
+
+            </div>
+
+            <div class="dashboard-top-actions">
+
+                <!-- LANGUAGE SELECTOR -->
+                <div class="language-selector">
+
+                    <span>🌐</span>
+
+                    <select
+                        id="dashboardLanguage"
+                        aria-label="Select language">
+
+                        <option value="English">English</option>
+                        <option value="Marathi">मराठी</option>
+                        <option value="Hindi">हिन्दी</option>
+                        <option value="Hinglish">Hinglish</option>
+
+                    </select>
+
+                </div>
+
+                <!-- NOTIFICATIONS -->
+                <button
+                    type="button"
+                    class="notification-btn"
+                    aria-label="Notifications">
+
+                    🔔
+                    <span class="notification-dot"></span>
+
+                </button>
+
+                <!-- USER PROFILE -->
+                <div class="dashboard-user">
+
+                    <div class="dashboard-avatar">RG</div>
+
+                    <div class="dashboard-user-info">
+
+                        <b>RegionalGuard User</b>
+                        <span>Welcome back</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE HEADING -->
+        <section class="section-title-row">
+
+            <div>
+
+                <span class="dashboard-mini-label">
+                    ACTIVITY CENTER
+                </span>
+
+                <h2>Your Analysis Records</h2>
+
+                <p>
+                    Every scan in one place. Review the content
+                    you analyzed, its detected category and
+                    the associated risk level.
+                </p>
+
+            </div>
+
+            <a href="/dashboard" class="detection-action">
+                ← Back to Dashboard
+            </a>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="dashboard-stats">
+
+            <!-- TOTAL SCANS -->
+            <div class="dashboard-stat">
+
+                <div class="dashboard-stat-top">
+
+                    <div>
+                        <small>Total Scans</small>
+                        <h2>{{ total_scans|default(0) }}</h2>
+
+                        <span class="stat-change">
+                            All analysis records
+                        </span>
+                    </div>
+
+                    <div class="dashboard-stat-icon">🔍</div>
+
+                </div>
+
+            </div>
+
+
+            <!-- HIGH RISK -->
+            <div class="dashboard-stat">
+
+                <div class="dashboard-stat-top">
+
+                    <div>
+                        <small>High Risk</small>
+                        <h2>{{ high_risk|default(0) }}</h2>
+
+                        <span class="stat-change danger">
+                            Requires attention
+                        </span>
+                    </div>
+
+                    <div class="dashboard-stat-icon">⚠️</div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CAUTION -->
+            <div class="dashboard-stat">
+
+                <div class="dashboard-stat-top">
+
+                    <div>
+                        <small>Caution</small>
+                        <h2>{{ caution|default(0) }}</h2>
+
+                        <span class="stat-change warning">
+                            Needs verification
+                        </span>
+                    </div>
+
+                    <div class="dashboard-stat-icon">!</div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SAFE -->
+            <div class="dashboard-stat">
+
+                <div class="dashboard-stat-top">
+
+                    <div>
+                        <small>Safe</small>
+                        <h2>{{ safe|default(0) }}</h2>
+
+                        <span class="stat-change safe">
+                            No major concerns
+                        </span>
+                    </div>
+
+                    <div class="dashboard-stat-icon">✓</div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ALL SCAN RECORDS -->
+        <section class="dashboard-panel">
+
+            <!-- PANEL HEADING -->
+            <div class="panel-heading">
+
+                <div>
+                    <h2>All Scan Records</h2>
+
+                    <p>
+                        A detailed record of your previously
+                        analyzed messages, screenshots and links.
+                    </p>
+                </div>
+
+                <form
+                    method="POST"
+                    action="/clear-history"
+                    onsubmit="return confirm('Are you sure you want to clear all scan history?');">
+
+                    <button
+                        type="submit"
+                        class="detection-action">
+
+                        Clear History
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- HISTORY TABLE -->
+            <div class="activity-table">
+
+                <!-- TABLE HEADER -->
+                <div class="activity-row activity-header">
+
+                    <div>TYPE</div>
+                    <div>LANGUAGE</div>
+                    <div>CATEGORY</div>
+                    <div>RISK</div>
+                    <div>SCORE</div>
+                    <div>CONTENT</div>
+                    <div>DATE</div>
+                    <div>ACTION</div>
+
+                </div>
+
+
+                <!-- SCAN RECORDS -->
+                {% if scans %}
+
+                    {% for scan in scans %}
+
+                        <div class="activity-row">
+
+                            <!-- TYPE -->
+                            <div>
+
+                                <span class="history-scan-type">
+
+                                    {% if scan["scan_type"] == "Message" %}
+                                        💬 Message
+
+                                    {% elif scan["scan_type"] == "Screenshot" %}
+                                        🖼 Screenshot
+
+                                    {% elif scan["scan_type"] == "URL" %}
+                                        🔗 URL
+
+                                    {% elif scan["scan_type"] == "News" %}
+                                        📰 News
+
+                                    {% elif scan["scan_type"] == "Social Media" %}
+                                        ◉ Social Media
+
+                                    {% elif scan["scan_type"] == "Forwarded Message" %}
+                                        ↗ Forwarded Message
+
+                                    {% else %}
+                                        🔍 {{ scan["scan_type"] or "Scan" }}
+
+                                    {% endif %}
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- LANGUAGE -->
+                            <div>
+
+                                {% set language = scan["language"] or "Unknown" %}
+
+                                {% if language|lower == "marathi" %}
+                                    Marathi
+
+                                {% elif language|lower == "hindi" %}
+                                    Hindi
+
+                                {% elif language|lower == "hinglish" %}
+                                    Hinglish
+
+                                {% elif language|lower == "english" %}
+                                    English
+
+                                {% else %}
+                                    {{ language }}
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- CATEGORY -->
+                            <div>
+                                <strong>
+                                    {{ scan["category"] or "General Analysis" }}
+                                </strong>
+                            </div>
+
+
+                            <!-- RISK LEVEL -->
+                            <div>
+
+                                {% if scan["risk_level"] == "High Risk" %}
+
+                                    <span class="detection-badge danger">
+                                        HIGH RISK
+                                    </span>
+
+                                {% elif scan["risk_level"] == "Caution" %}
+
+                                    <span class="detection-badge warning">
+                                        CAUTION
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="detection-badge safe">
+                                        SAFE
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- SCORE -->
+                            <div>
+
+                                <strong>
+                                    {{ scan["score"]|default(0)|round|int }}
+                                </strong>
+
+                                <span>/100</span>
+
+                            </div>
+
+
+                            <!-- CONTENT -->
+                            <div>
+
+                                {% if scan["message"] %}
+                                    {{ scan["message"] }}
+
+                                {% else %}
+                                    No content available.
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- DATE -->
+                            <div>
+
+                                {% if scan["created_at"] %}
+                                    {{ scan["created_at"] }}
+
+                                {% else %}
+                                    —
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- ACTION -->
+                            <div>
+
+                                <a
+                                    href="/scan-details/{{ scan['id'] }}"
+                                    class="detection-action">
+
+                                    View
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <!-- EMPTY STATE -->
+                    <div class="activity-row">
+
+                        <div>
+                            No scan history available yet.
+                        </div>
+
+                        <div>—</div>
+                        <div>—</div>
+                        <div>—</div>
+                        <div>—</div>
+                        <div>—</div>
+                        <div>—</div>
+                        <div>—</div>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- SAFETY REMINDER -->
+        <section class="dashboard-alert">
+
+            <div class="alert-icon">🛡️</div>
+
+            <div>
+
+                <b>
+                    Stay Alert. Think Before You Click.
+                </b>
+
+                <p>
+                    Never share OTPs, passwords, PINs or banking
+                    information through suspicious messages or links.
+                    Verify important claims through reliable sources
+                    before trusting or forwarding them.
+                </p>
+
+            </div>
+
+            <a href="/check-message">
+                Check a Message →
+            </a>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <p>
+                © RegionalGuard | Think Before You Click.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- LANGUAGE PREFERENCE -->
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const languageSelector =
+        document.getElementById("dashboardLanguage");
+
+    const savedLanguage =
+        localStorage.getItem("regionalguard_language");
+
+    if (languageSelector) {
+
+        if (savedLanguage) {
+            languageSelector.value = savedLanguage;
+        }
+
+        languageSelector.addEventListener("change", function () {
+
+            localStorage.setItem(
+                "regionalguard_language",
+                this.value
+            );
+
+        });
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

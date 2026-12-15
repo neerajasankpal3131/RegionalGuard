@@ -1,0 +1,976 @@
+
+{% extends "base.html" %}
+
+{% block title %}RegionalGuard - URL Analysis Result{% endblock %}
+
+{% block public_content %}
+
+{% set analysis = result|default({}) %}
+{% set score = analysis.get('score', 0)|int %}
+{% set score_value = [[score, 0]|max, 100]|min %}
+{% set risk_level = analysis.get('risk_level', 'Safe') %}
+{% set category = analysis.get('category', 'URL Analysis') %}
+{% set confidence = analysis.get('confidence', 0) %}
+{% set indicators = analysis.get('indicators', []) %}
+{% set matched_keywords = analysis.get('matched_keywords', []) %}
+{% set scanned_url = analysis.get('url', '') %}
+{% set domain = analysis.get('domain', 'Not available') %}
+
+{% if risk_level|lower == 'high risk' %}
+    {% set risk_class = 'high' %}
+    {% set risk_color = '#ef5350' %}
+    {% set risk_icon = '⚠' %}
+    {% set risk_message = 'This URL has potentially dangerous characteristics. Avoid interacting with it.' %}
+{% elif risk_level|lower == 'caution' %}
+    {% set risk_class = 'caution' %}
+    {% set risk_color = '#e5a12b' %}
+    {% set risk_icon = '!' %}
+    {% set risk_message = 'This URL contains some suspicious characteristics. Verify it before proceeding.' %}
+{% else %}
+    {% set risk_class = 'safe' %}
+    {% set risk_color = '#20a477' %}
+    {% set risk_icon = '✓' %}
+    {% set risk_message = 'No major suspicious indicators were identified in this URL analysis.' %}
+{% endif %}
+
+<style>
+
+/* =========================================================
+   URL ANALYSIS RESULT - REGIONALGUARD
+   Matching Check Message Result Page
+========================================================= */
+
+.url-result-page {
+    min-height: calc(100vh - 75px);
+    padding: 38px 25px 55px;
+    background:
+        radial-gradient(circle at 8% 5%, rgba(102, 90, 203, 0.07), transparent 28%),
+        radial-gradient(circle at 92% 85%, rgba(32, 164, 119, 0.055), transparent 28%),
+        #f5f6fa;
+    color: #29344a;
+}
+
+.url-result-container {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+.url-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.url-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.url-header-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: #eeecff;
+    color: #665acb;
+    font-size: 23px;
+}
+
+.url-result-header h1 {
+    margin: 0;
+    font-size: 29px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+    color: #29344a;
+}
+
+.url-result-header p {
+    margin: 5px 0 0;
+    color: #7b8496;
+    font-size: 13.5px;
+}
+
+.url-result-badge {
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: #eeecff;
+    color: #665acb;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* MAIN RESULT CARD */
+
+.url-main-card {
+    background: #ffffff;
+    border: 1px solid #e8eaf1;
+    border-radius: 21px;
+    padding: 30px;
+    box-shadow: 0 8px 28px rgba(40, 49, 75, 0.045);
+    margin-bottom: 23px;
+}
+
+.url-result-top {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+/* SCORE CIRCLE */
+
+.url-score-wrapper {
+    flex: 0 0 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.url-score-circle {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(
+        {{ risk_color }} {{ score_value }}%,
+        #edf0f5 {{ score_value }}%
+    );
+    position: relative;
+}
+
+.url-score-circle::before {
+    content: "";
+    position: absolute;
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+.url-score-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.url-score-number {
+    display: block;
+    font-size: 39px;
+    font-weight: 800;
+    color: #29344a;
+    line-height: 1.1;
+}
+
+.url-score-label {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    color: #8992a3;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+/* RESULT INFORMATION */
+
+.url-result-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.url-result-info h2 {
+    font-size: 25px;
+    font-weight: 750;
+    color: #29344a;
+    margin: 0 0 10px;
+}
+
+.url-risk-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 750;
+    margin-bottom: 13px;
+}
+
+.url-risk-pill.high {
+    background: #fff0ef;
+    color: #df4845;
+}
+
+.url-risk-pill.caution {
+    background: #fff6e6;
+    color: #bd821d;
+}
+
+.url-risk-pill.safe {
+    background: #eaf8f2;
+    color: #168b65;
+}
+
+.url-result-description {
+    max-width: 650px;
+    margin: 0;
+    color: #737e90;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+/* META DETAILS */
+
+.url-result-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+    margin-top: 23px;
+}
+
+.url-meta-item {
+    background: #f8f9fc;
+    border: 1px solid #edf0f5;
+    border-radius: 13px;
+    padding: 13px 15px;
+    min-width: 0;
+}
+
+.url-meta-label {
+    display: block;
+    font-size: 11px;
+    color: #8992a3;
+    font-weight: 650;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+}
+
+.url-meta-value {
+    display: block;
+    font-size: 14px;
+    color: #344158;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* CONTENT GRID */
+
+.url-result-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 22px;
+    margin-bottom: 22px;
+}
+
+.url-result-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.url-result-card {
+    background: #ffffff;
+    border: 1px solid #e8eaf1;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(40, 49, 75, 0.035);
+    min-width: 0;
+}
+
+.url-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 19px;
+}
+
+.url-card-heading-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 11px;
+    background: #eeecff;
+    color: #665acb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.url-card-heading h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 750;
+    color: #344158;
+}
+
+.url-card-subtitle {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #929aaa;
+}
+
+/* URL INFORMATION */
+
+.url-address-box {
+    background: #f7f8fc;
+    border: 1px solid #eceef4;
+    border-radius: 12px;
+    padding: 15px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    color: #49566e;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.url-domain-box {
+    margin-top: 15px;
+    padding: 14px 15px;
+    border-radius: 12px;
+    background: #f8f9fc;
+    border: 1px solid #edf0f5;
+}
+
+.url-domain-label {
+    display: block;
+    color: #8992a3;
+    font-size: 11px;
+    font-weight: 650;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.url-domain-value {
+    color: #344158;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* INDICATORS */
+
+.url-indicator-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.url-indicator {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #edf0f5;
+    background: #fafbfe;
+    border-radius: 12px;
+}
+
+.url-indicator-icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff1e9;
+    color: #d98242;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.url-indicator-content {
+    min-width: 0;
+}
+
+.url-indicator-content h4 {
+    margin: 1px 0 5px;
+    font-size: 13px;
+    font-weight: 750;
+    color: #344158;
+}
+
+.url-indicator-content p {
+    margin: 0;
+    color: #7d8798;
+    font-size: 12.5px;
+    line-height: 1.65;
+}
+
+.url-no-indicators {
+    padding: 18px;
+    border-radius: 12px;
+    background: #eaf8f2;
+    color: #168b65;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* KEYWORDS */
+
+.url-keyword-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.url-keyword {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 12px;
+    background: #fff3ee;
+    border: 1px solid #ffe4d8;
+    border-radius: 30px;
+    color: #c66d43;
+    font-size: 12px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.url-no-keywords {
+    color: #8992a3;
+    font-size: 13px;
+    padding: 5px 0;
+}
+
+/* SAFETY MESSAGE */
+
+.url-safety-card {
+    border-radius: 17px;
+    padding: 21px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    border: 1px solid;
+}
+
+.url-safety-card.high {
+    background: #fff4f3;
+    border-color: #ffdfdc;
+}
+
+.url-safety-card.caution {
+    background: #fff9ed;
+    border-color: #f5e6c5;
+}
+
+.url-safety-card.safe {
+    background: #effaf5;
+    border-color: #d6f0e3;
+}
+
+.url-safety-icon {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 800;
+    background: rgba(255,255,255,0.8);
+}
+
+.url-safety-card.high .url-safety-icon {
+    color: #df4845;
+}
+
+.url-safety-card.caution .url-safety-icon {
+    color: #bd821d;
+}
+
+.url-safety-card.safe .url-safety-icon {
+    color: #168b65;
+}
+
+.url-safety-content h3 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 750;
+    color: #344158;
+}
+
+.url-safety-content p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: #737e90;
+}
+
+/* ACTION BUTTONS */
+
+.url-result-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    margin-top: 25px;
+}
+
+.url-result-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 175px;
+    padding: 13px 22px;
+    border-radius: 11px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.url-primary-btn {
+    background: #665acb;
+    color: #ffffff;
+    box-shadow: 0 5px 13px rgba(102, 90, 203, 0.16);
+}
+
+.url-primary-btn:hover {
+    background: #5548b7;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.url-secondary-btn {
+    background: #ffffff;
+    color: #59657a;
+    border-color: #e3e6ee;
+}
+
+.url-secondary-btn:hover {
+    background: #f7f8fc;
+    color: #665acb;
+    border-color: #cfcaf5;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .url-result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .url-result-top {
+        gap: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    .url-result-page {
+        padding: 22px 14px 35px;
+    }
+
+    .url-result-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .url-result-header h1 {
+        font-size: 25px;
+    }
+
+    .url-main-card {
+        padding: 22px 17px;
+    }
+
+    .url-result-top {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .url-score-wrapper {
+        flex-basis: auto;
+    }
+
+    .url-result-info h2 {
+        font-size: 21px;
+    }
+
+    .url-result-meta {
+        grid-template-columns: 1fr;
+        text-align: left;
+    }
+
+    .url-result-card {
+        padding: 20px 16px;
+    }
+
+    .url-result-actions {
+        flex-direction: column;
+    }
+
+    .url-result-btn {
+        width: 100%;
+    }
+
+    .url-safety-card {
+        padding: 17px;
+    }
+}
+
+</style>
+
+
+<div class="url-result-page">
+
+    <div class="url-result-container">
+
+        <!-- PAGE HEADER -->
+
+        <div class="url-result-header">
+
+            <div class="url-header-left">
+
+                <div class="url-header-icon">
+                    ↗
+                </div>
+
+                <div>
+                    <h1>URL Analysis Result</h1>
+                    <p>Review the security analysis of your submitted URL.</p>
+                </div>
+
+            </div>
+
+            <div class="url-result-badge">
+                URL SECURITY SCAN
+            </div>
+
+        </div>
+
+
+        <!-- MAIN RESULT CARD -->
+
+        <section class="url-main-card">
+
+            <div class="url-result-top">
+
+                <div class="url-score-wrapper">
+
+                    <div class="url-score-circle">
+
+                        <div class="url-score-inner">
+
+                            <span class="url-score-number">
+                                {{ score }}
+                            </span>
+
+                            <span class="url-score-label">
+                                Risk Score
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="url-result-info">
+
+                    <h2>Analysis Complete</h2>
+
+                    <div class="url-risk-pill {{ risk_class }}">
+                        <span>{{ risk_icon }}</span>
+                        {{ risk_level }}
+                    </div>
+
+                    <p class="url-result-description">
+                        {{ risk_message }}
+                    </p>
+
+                    <div class="url-result-meta">
+
+                        <div class="url-meta-item">
+
+                            <span class="url-meta-label">
+                                Category
+                            </span>
+
+                            <span class="url-meta-value">
+                                {{ category }}
+                            </span>
+
+                        </div>
+
+                        <div class="url-meta-item">
+
+                            <span class="url-meta-label">
+                                Confidence
+                            </span>
+
+                            <span class="url-meta-value">
+                                {{ confidence }}%
+                            </span>
+
+                        </div>
+
+                        <div class="url-meta-item">
+
+                            <span class="url-meta-label">
+                                Risk Level
+                            </span>
+
+                            <span class="url-meta-value">
+                                {{ risk_level }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULT DETAILS GRID -->
+
+        <div class="url-result-grid">
+
+            <div class="url-result-column">
+
+                <!-- SUBMITTED URL -->
+
+                <section class="url-result-card">
+
+                    <div class="url-card-heading">
+
+                        <div class="url-card-heading-icon">
+                            ↗
+                        </div>
+
+                        <div>
+                            <h3>Submitted URL</h3>
+                            <p class="url-card-subtitle">
+                                The web address submitted for analysis
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="url-address-box">
+                        {{ scanned_url if scanned_url else 'URL information unavailable' }}
+                    </div>
+
+                    <div class="url-domain-box">
+
+                        <span class="url-domain-label">
+                            Domain
+                        </span>
+
+                        <span class="url-domain-value">
+                            {{ domain }}
+                        </span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- DETECTION INDICATORS -->
+
+                <section class="url-result-card">
+
+                    <div class="url-card-heading">
+
+                        <div class="url-card-heading-icon">
+                            ⚑
+                        </div>
+
+                        <div>
+                            <h3>Detection Indicators</h3>
+                            <p class="url-card-subtitle">
+                                Factors identified during URL analysis
+                            </p>
+                        </div>
+
+                    </div>
+
+                    {% if indicators %}
+
+                        <div class="url-indicator-list">
+
+                            {% for indicator in indicators %}
+
+                                <div class="url-indicator">
+
+                                    <div class="url-indicator-icon">
+                                        !
+                                    </div>
+
+                                    <div class="url-indicator-content">
+
+                                        <h4>
+                                            {{ indicator.title }}
+                                        </h4>
+
+                                        <p>
+                                            {{ indicator.description }}
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="url-no-indicators">
+                            ✓ No suspicious indicators were detected during this scan.
+                        </div>
+
+                    {% endif %}
+
+                </section>
+
+            </div>
+
+
+            <div class="url-result-column">
+
+                <!-- MATCHED KEYWORDS -->
+
+                <section class="url-result-card">
+
+                    <div class="url-card-heading">
+
+                        <div class="url-card-heading-icon">
+                            ⌕
+                        </div>
+
+                        <div>
+                            <h3>Matched Keywords</h3>
+                            <p class="url-card-subtitle">
+                                Keywords identified by the detection system
+                            </p>
+                        </div>
+
+                    </div>
+
+                    {% if matched_keywords %}
+
+                        <div class="url-keyword-list">
+
+                            {% for keyword in matched_keywords %}
+
+                                <span class="url-keyword">
+                                    {{ keyword }}
+                                </span>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% else %}
+
+                        <p class="url-no-keywords">
+                            No matching keywords were identified.
+                        </p>
+
+                    {% endif %}
+
+                </section>
+
+
+                <!-- SAFETY RECOMMENDATION -->
+
+                <section class="url-safety-card {{ risk_class }}">
+
+                    <div class="url-safety-icon">
+                        {{ risk_icon }}
+                    </div>
+
+                    <div class="url-safety-content">
+
+                        <h3>Safety Recommendation</h3>
+
+                        <p>
+                            {% if risk_class == 'high' %}
+                                Avoid opening this link or sharing personal information through it. Verify the website through a trusted source.
+                            {% elif risk_class == 'caution' %}
+                                Be careful before visiting this website. Check its authenticity and avoid entering sensitive information until verified.
+                            {% else %}
+                                No major warning signs were found in this scan. Still, check the website address carefully before sharing personal information.
+                            {% endif %}
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+
+        <!-- FINAL SAFETY MESSAGE -->
+
+        <section class="url-safety-card {{ risk_class }}">
+
+            <div class="url-safety-icon">
+                {{ risk_icon }}
+            </div>
+
+            <div class="url-safety-content">
+
+                <h3>Analysis Summary</h3>
+
+                <p>
+                    {{ risk_message }}
+                    RegionalGuard provides an automated assessment based on detected indicators.
+                    This result should not be treated as a guarantee that a website is safe or unsafe.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="url-result-actions">
+
+            <a href="{{ url_for('url_checker.check_url') }}"
+               class="url-result-btn url-primary-btn">
+                ↻ Scan Another URL
+            </a>
+
+            <a href="{{ url_for('dashboard.dashboard_page') }}"
+               class="url-result-btn url-secondary-btn">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

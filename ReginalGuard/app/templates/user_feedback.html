@@ -1,0 +1,547 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+RegionalGuard - User Feedback
+{% endblock %}
+
+{% block public_content %}
+
+<style>
+.feedback-page {
+    min-height: calc(100vh - 80px);
+    padding: 50px 7%;
+    background: linear-gradient(135deg, #f8f9ff, #eef1ff);
+}
+
+.feedback-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.feedback-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.feedback-header .badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 30px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    font-size: 13px;
+    font-weight: 700;
+    color: #6366f1;
+    margin-bottom: 15px;
+}
+
+.feedback-header h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+    color: #111827;
+}
+
+.feedback-header p {
+    color: #6b7280;
+    font-size: 16px;
+}
+
+.feedback-card {
+    background: rgba(255,255,255,0.9);
+    border: 1px solid #e5e7eb;
+    border-radius: 28px;
+    padding: 35px;
+    box-shadow: 0 20px 50px rgba(31,41,55,0.08);
+}
+
+.feedback-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+}
+
+.feedback-section {
+    margin-bottom: 25px;
+}
+
+.feedback-section.full {
+    grid-column: 1 / -1;
+}
+
+.feedback-section label {
+    display: block;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 10px;
+}
+
+.feedback-section select,
+.feedback-section textarea,
+.feedback-section input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #dfe3ea;
+    border-radius: 14px;
+    background: #f9fafb;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+    box-sizing: border-box;
+}
+
+.feedback-section select:focus,
+.feedback-section textarea:focus,
+.feedback-section input:focus {
+    border-color: #6366f1;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(99,102,241,0.08);
+}
+
+.feedback-section textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.rating-box {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.rating-box input {
+    display: none;
+}
+
+.rating-box label {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    cursor: pointer;
+    transition: 0.2s;
+    margin: 0;
+}
+
+.rating-box label:hover {
+    transform: translateY(-3px);
+    background: #eef2ff;
+}
+
+.rating-box input:checked + label {
+    background: #6366f1;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.submit-area {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.submit-feedback {
+    border: none;
+    padding: 15px 35px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #6366f1, #7c3aed);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(99,102,241,0.25);
+    transition: 0.2s;
+}
+
+.submit-feedback:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(99,102,241,0.3);
+}
+
+.submit-feedback:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.feedback-note {
+    margin-top: 18px;
+    text-align: center;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.feedback-status {
+    display: none;
+    margin-bottom: 25px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.feedback-status.success {
+    display: block;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #047857;
+}
+
+.feedback-status.error {
+    display: block;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+}
+
+@media (max-width: 700px) {
+    .feedback-page {
+        padding: 35px 20px;
+    }
+
+    .feedback-header h1 {
+        font-size: 32px;
+    }
+
+    .feedback-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feedback-section.full {
+        grid-column: auto;
+    }
+
+    .feedback-card {
+        padding: 25px 20px;
+    }
+
+    .rating-box {
+        flex-wrap: wrap;
+    }
+}
+</style>
+
+
+<div class="feedback-page">
+
+    <div class="feedback-container">
+
+        <!-- HEADER -->
+
+        <div class="feedback-header">
+
+            <div class="badge">
+                ⭐ USER FEEDBACK
+            </div>
+
+            <h1>
+                Help Us Improve RegionalGuard
+            </h1>
+
+            <p>
+                Your feedback helps us make RegionalGuard safer,
+                more reliable and easier to use.
+            </p>
+
+        </div>
+
+
+        <!-- STATUS MESSAGE -->
+
+        <div
+            id="feedbackStatus"
+            class="feedback-status"
+            role="status"
+            aria-live="polite">
+        </div>
+
+
+        <!-- FEEDBACK CARD -->
+
+        <div class="feedback-card">
+
+            <form
+                id="feedbackForm"
+                action="{{ url_for('feedback.submit_feedback') }}"
+                method="POST">
+
+                <div class="feedback-grid">
+
+                    <!-- FEEDBACK TYPE -->
+
+                    <div class="feedback-section">
+
+                        <label for="feedback_type">
+                            Feedback Type
+                        </label>
+
+                        <select
+                            id="feedback_type"
+                            name="feedback_type"
+                            required>
+
+                            <option value="">
+                                Select feedback type
+                            </option>
+
+                            <option value="General Feedback">
+                                General Feedback
+                            </option>
+
+                            <option value="Detection Accuracy">
+                                Detection Accuracy
+                            </option>
+
+                            <option value="User Interface">
+                                User Interface
+                            </option>
+
+                            <option value="Bug Report">
+                                Bug Report
+                            </option>
+
+                            <option value="Feature Request">
+                                Feature Request
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- RATING -->
+
+                    <div class="feedback-section">
+
+                        <label>
+                            How would you rate RegionalGuard?
+                        </label>
+
+                        <div class="rating-box">
+
+                            <input
+                                type="radio"
+                                id="star1"
+                                name="rating"
+                                value="1"
+                                required>
+
+                            <label for="star1">1</label>
+
+                            <input
+                                type="radio"
+                                id="star2"
+                                name="rating"
+                                value="2">
+
+                            <label for="star2">2</label>
+
+                            <input
+                                type="radio"
+                                id="star3"
+                                name="rating"
+                                value="3">
+
+                            <label for="star3">3</label>
+
+                            <input
+                                type="radio"
+                                id="star4"
+                                name="rating"
+                                value="4">
+
+                            <label for="star4">4</label>
+
+                            <input
+                                type="radio"
+                                id="star5"
+                                name="rating"
+                                value="5">
+
+                            <label for="star5">5</label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- NAME -->
+
+                    <div class="feedback-section">
+
+                        <label for="name">
+                            Your Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your name"
+                            maxlength="100"
+                            required>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="feedback-section">
+
+                        <label for="email">
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            maxlength="150"
+                            required>
+
+                    </div>
+
+
+                    <!-- FEEDBACK MESSAGE -->
+
+                    <div class="feedback-section full">
+
+                        <label for="feedback">
+                            Your Feedback
+                        </label>
+
+                        <textarea
+                            id="feedback"
+                            name="feedback"
+                            placeholder="Tell us what you think about RegionalGuard..."
+                            maxlength="2000"
+                            required></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <div class="submit-area">
+
+                    <button
+                        type="submit"
+                        id="submitButton"
+                        class="submit-feedback">
+
+                        Submit Feedback
+
+                    </button>
+
+                </div>
+
+
+                <!-- PRIVACY NOTE -->
+
+                <div class="feedback-note">
+
+                    🔒 Your feedback will be used to help improve RegionalGuard.
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("feedbackForm");
+
+    const submitButton = document.getElementById("submitButton");
+
+    const statusMessage = document.getElementById("feedbackStatus");
+
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        statusMessage.className = "feedback-status";
+        statusMessage.textContent = "";
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+
+        const formData = new FormData(form);
+
+        const feedbackData = Object.fromEntries(formData.entries());
+
+        try {
+
+            const response = await fetch(form.action, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+
+                body: JSON.stringify(feedbackData)
+
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+
+                statusMessage.className = "feedback-status success";
+
+                statusMessage.textContent =
+                    "✅ " + result.message;
+
+                form.reset();
+
+            } else {
+
+                statusMessage.className = "feedback-status error";
+
+                statusMessage.textContent =
+                    "❌ " + (result.message || "Unable to submit feedback.");
+
+            }
+
+        } catch (error) {
+
+            statusMessage.className = "feedback-status error";
+
+            statusMessage.textContent =
+                "❌ Unable to connect to the server. Please try again.";
+
+            console.error("Feedback submission error:", error);
+
+        } finally {
+
+            submitButton.disabled = false;
+
+            submitButton.textContent = "Submit Feedback";
+
+        }
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

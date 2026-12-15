@@ -1,0 +1,359 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+RegionalGuard - About
+{% endblock %}
+
+{% block public_content %}
+
+<!-- NAVIGATION -->
+
+<header class="public-nav">
+
+    <div class="brand">
+        <span class="shield">RG</span>
+        <b>RegionalGuard</b>
+    </div>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('features') }}">Features</a>
+        <a href="{{ url_for('how') }}">How It Works</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('auth.login') }}">Login</a>
+        <a class="btn small" href="{{ url_for('auth.signup') }}">
+            Get Started
+        </a>
+    </nav>
+
+</header>
+
+
+<!-- PAGE HERO -->
+
+<section class="page-hero">
+
+    <span class="pill">About RegionalGuard</span>
+
+    <h1>
+        Protecting Users in a
+        <span>Digital World</span>
+    </h1>
+
+    <p>
+        RegionalGuard is a digital safety platform designed
+        to help users identify suspicious messages, scams
+        and potentially misleading digital content in
+        regional and commonly used languages.
+    </p>
+
+</section>
+
+
+<!-- ABOUT INTRO -->
+
+<section class="about-page">
+
+    <div class="about-intro">
+
+        <div class="about-text">
+
+            <span class="pill">Our Project</span>
+
+            <h2>
+                Making Digital Safety
+                <span>Simple for Everyone.</span>
+            </h2>
+
+            <p>
+                The internet and messaging platforms have become
+                an important part of everyday life. However,
+                users frequently receive suspicious messages,
+                fake offers, phishing links and misleading information.
+            </p>
+
+            <p>
+                Many detection systems primarily focus on English
+                content. RegionalGuard focuses on messages written
+                in Marathi, Hindi, English and commonly used
+                code-mixed languages.
+            </p>
+
+            <p>
+                Our goal is to make digital safety easier to
+                understand through rule-based detection,
+                text-processing techniques and clear
+                risk assessments.
+            </p>
+
+        </div>
+
+
+        <!-- ABOUT VISUAL -->
+
+        <div class="about-visual">
+
+            <div class="about-shield">
+                <span>✓</span>
+                <small>RG</small>
+            </div>
+
+            <div class="about-mini-card one">
+                🌐 Regional Languages
+            </div>
+
+            <div class="about-mini-card two">
+                🛡️ Digital Protection
+            </div>
+
+            <div class="about-mini-card three">
+                🔍 Smart Detection
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- OUR MISSION -->
+
+    <div class="about-section-heading">
+
+        <span class="pill">Why RegionalGuard?</span>
+
+        <h2>Built Around a Simple Mission</h2>
+
+        <p>
+            RegionalGuard focuses on making suspicious digital
+            content easier to identify and understand.
+        </p>
+
+    </div>
+
+
+    <div class="about-card-grid">
+
+        <div class="about-card">
+
+            <div class="about-card-icon">🌐</div>
+
+            <h3>Regional First</h3>
+
+            <p>
+                Support for Marathi, Hindi, English and
+                code-mixed communication helps address
+                the way people communicate online.
+            </p>
+
+        </div>
+
+
+        <div class="about-card">
+
+            <div class="about-card-icon">🔍</div>
+
+            <h3>Rule-Based Detection</h3>
+
+            <p>
+                Predefined rules, keywords and text-processing
+                techniques help identify suspicious patterns
+                within digital content.
+            </p>
+
+        </div>
+
+
+        <div class="about-card">
+
+            <div class="about-card-icon">💡</div>
+
+            <h3>Easy to Understand</h3>
+
+            <p>
+                RegionalGuard displays important indicators
+                that contribute to the risk assessment,
+                helping users understand the result.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- PROJECT OBJECTIVES -->
+
+    <div class="about-section-heading">
+
+        <span class="pill">Our Objectives</span>
+
+        <h2>What RegionalGuard Aims to Achieve</h2>
+
+        <p>
+            The project combines technology and user-friendly
+            design to improve awareness around suspicious
+            digital content.
+        </p>
+
+    </div>
+
+
+    <div class="about-card-grid">
+
+        <div class="about-card">
+
+            <div class="about-card-icon">🔍</div>
+
+            <h3>Detect Suspicious Content</h3>
+
+            <p>
+                Analyze messages and identify patterns
+                commonly associated with scams,
+                misinformation and suspicious content.
+            </p>
+
+        </div>
+
+
+        <div class="about-card">
+
+            <div class="about-card-icon">🗣️</div>
+
+            <h3>Support Regional Communication</h3>
+
+            <p>
+                Handle multilingual and code-mixed
+                messages commonly used in everyday
+                digital communication.
+            </p>
+
+        </div>
+
+
+        <div class="about-card">
+
+            <div class="about-card-icon">🛡️</div>
+
+            <h3>Encourage Safer Decisions</h3>
+
+            <p>
+                Provide understandable risk information
+                that helps users pause and evaluate
+                suspicious content before interacting with it.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- TECHNOLOGY STACK -->
+
+    <div class="tech-section">
+
+        <span class="pill">Technology Stack</span>
+
+        <h2>Technologies Behind RegionalGuard</h2>
+
+        <p>
+            RegionalGuard uses programming technologies,
+            text-processing techniques and web development
+            tools to build its detection system.
+        </p>
+
+
+        <div class="tech-tags">
+
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Rule-Based Detection</span>
+            <span class="tech-tag">NLP</span>
+            <span class="tech-tag">Flask</span>
+            <span class="tech-tag">SQLite</span>
+            <span class="tech-tag">Tesseract OCR</span>
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">CSS3</span>
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">NewsAPI</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+
+<section class="final-cta">
+
+    <span class="pill">Stay Alert. Stay Informed.</span>
+
+    <h2>Think Before You Click.</h2>
+
+    <p>
+        RegionalGuard helps you understand suspicious
+        digital content before you trust or share it.
+    </p>
+
+    <a class="btn" href="{{ url_for('auth.signup') }}">
+        Get Started →
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-brand">
+        <span class="shield">RG</span>
+        <b>RegionalGuard</b>
+    </div>
+
+    <p>
+        Digital protection against scams and misinformation.
+    </p>
+
+    <div class="footer-links">
+
+        <a class="footer-link" href="{{ url_for('home') }}">
+            <span class="footer-link-icon">⌂</span>
+            <span>Home</span>
+        </a>
+
+        <a class="footer-link" href="{{ url_for('features') }}">
+            <span class="footer-link-icon">✦</span>
+            <span>Features</span>
+        </a>
+
+        <a class="footer-link" href="{{ url_for('how') }}">
+            <span class="footer-link-icon">⇄</span>
+            <span>How It Works</span>
+        </a>
+
+        <a class="footer-link" href="{{ url_for('about') }}">
+            <span class="footer-link-icon">ⓘ</span>
+            <span>About</span>
+        </a>
+
+        <a class="footer-link" href="{{ url_for('contact') }}">
+            <span class="footer-link-icon">✉</span>
+            <span>Contact</span>
+        </a>
+
+        <a class="footer-link" href="{{ url_for('auth.login') }}">
+            <span class="footer-link-icon">↗</span>
+            <span>Login</span>
+        </a>
+
+    </div>
+
+    <p class="copyright">
+        © 2026 RegionalGuard. All rights reserved.
+    </p>
+
+</footer>
+
+{% endblock %}

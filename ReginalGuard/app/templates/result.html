@@ -1,0 +1,1444 @@
+
+{% extends "base.html" %}
+
+{% block public_content %}
+
+{% set analysis = result|default({}) %}
+{% set score = analysis.get('score', 0)|int %}
+{% set risk_level = analysis.get('risk_level', 'Safe') %}
+{% set category = analysis.get('category', 'General Message') %}
+{% set confidence = analysis.get('confidence', 0) %}
+{% set indicators = analysis.get('indicators', []) %}
+{% set phrases = analysis.get('suspicious_phrases', []) %}
+{% set analyzed_message = analysis.get('message') or analysis.get('ocr_text', '') or analysis.get('forwarded_message', '') %}
+{% set selected_language = analysis.get('language', 'detect') %}
+
+{% set result_source = analysis.get('source', '') %}
+{% set article_title = analysis.get('article_title', '') %}
+{% set article_url = analysis.get('article_url', '') %}
+{% set platform = analysis.get('platform', '') %}
+{% set social_media_message = analysis.get('social_media_message', '') %}
+{% set forwarded_message = analysis.get('forwarded_message', '') %}
+{% set screenshot_filename = analysis.get('screenshot_filename', '') %}
+
+{% set risk_breakdown = analysis.get('risk_breakdown', {}) %}
+
+{% set chart_colors = [
+    '#6366f1',
+    '#0ea5e9',
+    '#14b8a6',
+    '#f59e0b',
+    '#ef4444',
+    '#8b5cf6',
+    '#ec4899',
+    '#64748b',
+    '#84cc16'
+] %}
+
+{% set chart = namespace(
+    total=0,
+    angle=0,
+    segments=[]
+) %}
+
+{% for name, points in risk_breakdown.items() %}
+    {% set chart.total = chart.total + (points|int) %}
+{% endfor %}
+
+{% if chart.total > 0 %}
+
+    {% for name, points in risk_breakdown.items() %}
+
+        {% if points|int > 0 %}
+
+            {% set share = (points|float / chart.total) * 100 %}
+            {% set next_angle = chart.angle + share %}
+            {% set color = chart_colors[loop.index0 % (chart_colors|length)] %}
+
+            {% set chart.segments = chart.segments + [
+                color ~ ' ' ~ chart.angle ~ '% ' ~ next_angle ~ '%'
+            ] %}
+
+            {% set chart.angle = next_angle %}
+
+        {% endif %}
+
+    {% endfor %}
+
+{% endif %}
+
+
+{% if score >= 70 %}
+    {% set risk_class = 'high' %}
+    {% set risk_title = 'High Risk' %}
+    {% set risk_description = 'This message contains multiple suspicious patterns and should be treated with caution.' %}
+{% elif score >= 40 %}
+    {% set risk_class = 'medium' %}
+    {% set risk_title = 'Caution' %}
+    {% set risk_description = 'This message contains some suspicious patterns. Verify the information before taking action.' %}
+{% else %}
+    {% set risk_class = 'safe' %}
+    {% set risk_title = 'Safe' %}
+    {% set risk_description = 'No major suspicious patterns were detected in this message.' %}
+{% endif %}
+
+
+{% if selected_language == 'english' %}
+    {% set language_name = 'English' %}
+{% elif selected_language == 'marathi' %}
+    {% set language_name = 'Marathi (मराठी)' %}
+{% elif selected_language == 'hindi' %}
+    {% set language_name = 'Hindi (हिन्दी)' %}
+{% elif selected_language == 'hinglish' %}
+    {% set language_name = 'Hinglish' %}
+{% else %}
+    {% set language_name = 'Language Detection' %}
+{% endif %}
+
+
+<!-- =====================================================
+     RESULT PAGE
+====================================================== -->
+
+<div class="result-page">
+
+    <!-- =================================================
+         HEADER
+    ================================================== -->
+
+    <div class="result-header">
+
+        <div class="result-header-left">
+
+            {% if result_source == 'Real-World News' %}
+
+                <h1>News Analysis Result</h1>
+
+                <p>
+                    RegionalGuard has analyzed the selected real-world news article.
+                </p>
+
+            {% elif result_source == 'Social Media' %}
+
+                <h1>Social Media Analysis Result</h1>
+
+                <p>
+                    RegionalGuard has analyzed the submitted social media post.
+                </p>
+
+            {% elif result_source == 'Forwarded Message' %}
+
+                <h1>Forwarded Message Analysis Result</h1>
+
+                <p>
+                    RegionalGuard has analyzed the forwarded message from the selected platform.
+                </p>
+
+            {% elif result_source == 'Screenshot OCR' %}
+
+                <h1>Screenshot OCR Analysis Result</h1>
+
+                <p>
+                    RegionalGuard has extracted and analyzed the text from your screenshot.
+                </p>
+
+            {% elif result_source == 'URL Analysis' %}
+
+                <h1>URL Analysis Result</h1>
+
+                <p>
+                    RegionalGuard has completed the submitted URL security analysis.
+                </p>
+
+            {% else %}
+
+                <h1>Analysis Result</h1>
+
+                <p>
+                    RegionalGuard has completed the message analysis.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <div class="analysis-status">
+
+            <span class="status-dot"></span>
+
+            Analysis Complete
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         NEWS ANALYSIS
+    ================================================== -->
+
+    {% if result_source == 'Real-World News' %}
+
+        <div class="news-analysis-banner">
+
+            <div class="news-analysis-badge">
+                📰 REAL-WORLD INTELLIGENCE
+            </div>
+
+            <h2>
+                Current News & Claim Analysis
+            </h2>
+
+            <p>
+                RegionalGuard analyzed this current news article for
+                suspicious patterns, scam-related signals and information
+                that may require verification.
+            </p>
+
+        </div>
+
+        <div class="news-article-card">
+
+            <div class="news-article-label">
+
+                <span></span>
+
+                Original News Article
+
+            </div>
+
+            <h2 class="news-article-title">
+
+                {% if article_title %}
+                    {{ article_title }}
+                {% else %}
+                    News Article
+                {% endif %}
+
+            </h2>
+
+            <div class="news-article-source">
+
+                <span>
+                    Analyzed by RegionalGuard
+                </span>
+
+                {% if article_url %}
+
+                    <a
+                        href="{{ article_url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="article-link"
+                    >
+                        🔗 Read Original Article →
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =================================================
+         SOCIAL MEDIA ANALYSIS
+    ================================================== -->
+
+    {% if result_source == 'Social Media' %}
+
+        <div class="social-analysis-banner">
+
+            <div class="social-analysis-badge">
+                📱 SOCIAL MEDIA INTELLIGENCE
+            </div>
+
+            <h2>
+                Social Media Post Analysis
+            </h2>
+
+            <p>
+                RegionalGuard analyzed this social media post for
+                suspicious patterns, scam-related signals and claims
+                that may require independent verification.
+            </p>
+
+            {% if platform %}
+
+                <div class="social-platform-pill">
+
+                    📱 Platform:
+
+                    <strong>
+                        {{ platform }}
+                    </strong>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <div class="social-post-card">
+
+            <div class="social-post-label">
+
+                <span></span>
+
+                Original Social Media Post
+
+            </div>
+
+            <div class="social-post-top">
+
+                <div class="social-platform-name">
+
+                    {% if platform == 'WhatsApp' %}
+                        💬
+                    {% elif platform == 'Instagram' %}
+                        📸
+                    {% elif platform == 'Facebook' %}
+                        👥
+                    {% elif platform == 'X' %}
+                        𝕏
+                    {% elif platform == 'Telegram' %}
+                        ✈️
+                    {% else %}
+                        📱
+                    {% endif %}
+
+                    {{ platform or 'Social Media' }}
+
+                </div>
+
+            </div>
+
+            <div class="social-post-content">
+
+                {% if social_media_message %}
+
+                    {{ social_media_message }}
+
+                {% elif analyzed_message %}
+
+                    {{ analyzed_message }}
+
+                {% else %}
+
+                    No social media post was provided.
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =================================================
+         FORWARDED MESSAGE ANALYSIS
+    ================================================== -->
+
+    {% if result_source == 'Forwarded Message' %}
+
+        <div class="social-analysis-banner">
+
+            <div class="social-analysis-badge">
+                ↗️ FORWARDED MESSAGE INTELLIGENCE
+            </div>
+
+            <h2>
+                Forwarded Message Analysis
+            </h2>
+
+            <p>
+                RegionalGuard analyzed this forwarded message for
+                suspicious patterns, misleading content and potential
+                scam-related signals.
+                Always verify forwarded information before trusting
+                or sharing it.
+            </p>
+
+            {% if platform %}
+
+                <div class="social-platform-pill">
+
+                    📱 Source Platform:
+
+                    <strong>
+                        {{ platform }}
+                    </strong>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =================================================
+         CLAIM VERIFICATION
+    ================================================== -->
+
+    {% if result_source in ['Real-World News', 'Social Media']
+          and analysis.get('verification') %}
+
+        {% set verification = analysis.get('verification') %}
+        {% set verification_level = verification.get('level', 'caution') %}
+
+        <div class="verification-card">
+
+            <div class="verification-header">
+
+                <div class="verification-title">
+
+                    <div class="verification-title-icon">
+
+                        {% if result_source == 'Social Media' %}
+                            📱
+                        {% else %}
+                            📰
+                        {% endif %}
+
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Claim Verification
+                        </h2>
+
+                        <p>
+
+                            {% if result_source == 'Social Media' %}
+
+                                Cross-source verification for this
+                                social media claim
+
+                            {% else %}
+
+                                Cross-source verification for this
+                                news claim
+
+                            {% endif %}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="verification-status {{ verification_level }}">
+
+                    {{ verification.get(
+                        'status',
+                        'Needs Verification'
+                    ) }}
+
+                </div>
+
+            </div>
+
+
+            <!-- VERIFICATION STATISTICS -->
+
+            <div class="verification-stats">
+
+                <div class="verification-stat">
+
+                    <div class="verification-stat-label">
+                        Source Agreement
+                    </div>
+
+                    <div class="verification-stat-value">
+                        {{ verification.get('source_agreement', 0) }}%
+                    </div>
+
+                </div>
+
+                <div class="verification-stat">
+
+                    <div class="verification-stat-label">
+                        Claim Match
+                    </div>
+
+                    <div class="verification-stat-value">
+                        {{ verification.get('claim_match', 0) }}%
+                    </div>
+
+                </div>
+
+                <div class="verification-stat">
+
+                    <div class="verification-stat-label">
+                        Sources Found
+                    </div>
+
+                    <div class="verification-stat-value">
+                        {{ verification.get('sources_found', 0) }}
+                    </div>
+
+                </div>
+
+                <div class="verification-stat">
+
+                    <div class="verification-stat-label">
+                        Verification Level
+                    </div>
+
+                    <div class="verification-stat-value">
+
+                        {% if verification_level == 'supporting' %}
+                            Supporting
+                        {% else %}
+                            Caution
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- VERIFICATION MESSAGE -->
+
+            <div class="verification-message">
+
+                <strong>
+                    Verification Insight
+                </strong>
+
+                <br>
+
+                {{ verification.get(
+                    'message',
+                    'This claim requires additional verification.'
+                ) }}
+
+            </div>
+
+
+            {% set related_articles =
+                verification.get('related_articles', [])
+            %}
+
+
+            <!-- RELATED ARTICLES -->
+
+            {% if related_articles %}
+
+                <div class="verification-related-title">
+                    Related News Coverage
+                </div>
+
+                <div class="related-news-list">
+
+                    {% for article in related_articles %}
+
+                        <div class="related-news-item">
+
+                            <div class="related-news-source">
+
+                                {{ article.get(
+                                    'source',
+                                    'Unknown Source'
+                                ) }}
+
+                            </div>
+
+                            <div class="related-news-title">
+
+                                {{ article.get(
+                                    'title',
+                                    'Untitled Article'
+                                ) }}
+
+                            </div>
+
+                            <div class="related-news-match">
+
+                                Claim Match:
+
+                                {{ article.get(
+                                    'claim_match',
+                                    0
+                                ) }}%
+
+                            </div>
+
+                            {% if article.get('url') %}
+
+                                <a
+                                    href="{{ article.get('url') }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="related-news-link"
+                                >
+                                    Read Related Article →
+                                </a>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="verification-message">
+
+                    <strong>
+                        No related coverage found.
+                    </strong>
+
+                    <br>
+
+                    RegionalGuard could not find sufficient related
+                    coverage for this claim. Consider checking an
+                    official government website or another trusted
+                    news source.
+
+                </div>
+
+            {% endif %}
+
+
+            <div class="verification-disclaimer">
+
+                <strong>
+                    Important:
+                </strong>
+
+                Source agreement indicates how many independent
+                sources were found covering a related topic.
+                Claim Match indicates how closely the related
+                article titles match the selected claim.
+                These scores do not guarantee that the original
+                claim is true. Always verify important information
+                using official or trusted sources.
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =================================================
+         MAIN RESULT
+    ================================================== -->
+
+    <div class="result-container">
+
+        <div class="result-main-card">
+
+            <div class="result-top">
+
+
+                <!-- RISK CIRCLE -->
+
+                <div class="risk-circle-wrapper">
+
+                    <div class="risk-circle {{ risk_class }}">
+
+                        <div class="risk-circle-content">
+
+                            <div class="risk-number">
+                                {{ score }}
+                            </div>
+
+                            <div class="risk-percent">
+                                / 100
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RESULT INFORMATION -->
+
+                <div class="result-info">
+
+                    <div class="risk-badge {{ risk_class }}">
+
+                        ● {{ risk_title }}
+
+                    </div>
+
+                    <h2>
+
+                        {% if result_source == 'Social Media' %}
+
+                            Social Media Risk Assessment
+
+                        {% elif result_source == 'Forwarded Message' %}
+
+                            Forwarded Message Risk Assessment
+
+                        {% elif result_source == 'Screenshot OCR' %}
+
+                            Screenshot Risk Assessment
+
+                        {% else %}
+
+                            {{ risk_title }}
+
+                        {% endif %}
+
+                    </h2>
+
+                    <p class="result-description">
+
+                        {% if result_source == 'Real-World News' %}
+
+                            {% if score >= 70 %}
+
+                                This news article contains multiple
+                                suspicious signals and should be independently
+                                verified before being trusted or shared.
+
+                            {% elif score >= 40 %}
+
+                                This news article contains some signals that
+                                require additional verification before relying
+                                on or sharing the information.
+
+                            {% else %}
+
+                                No major suspicious patterns were detected
+                                in this article by the current RegionalGuard
+                                analysis.
+
+                            {% endif %}
+
+
+                        {% elif result_source == 'Social Media' %}
+
+                            {% if score >= 70 %}
+
+                                This social media post contains multiple
+                                suspicious signals. Avoid sharing it or
+                                acting on its claims until they are verified
+                                through trusted sources.
+
+                            {% elif score >= 40 %}
+
+                                This social media post contains signals that
+                                require additional verification before
+                                trusting or sharing the information.
+
+                            {% else %}
+
+                                No major suspicious patterns were detected
+                                in this social media post by the current
+                                RegionalGuard analysis.
+
+                            {% endif %}
+
+
+                        {% elif result_source == 'Forwarded Message' %}
+
+                            {% if score >= 70 %}
+
+                                This forwarded message contains multiple
+                                suspicious signals. Verify its original
+                                source and content before trusting or
+                                sharing it.
+
+                            {% elif score >= 40 %}
+
+                                This forwarded message contains some
+                                suspicious patterns. Check the sender and
+                                verify the information through trusted
+                                sources before sharing it.
+
+                            {% else %}
+
+                                No major suspicious patterns were detected
+                                in this forwarded message by the current
+                                RegionalGuard analysis. However, its
+                                authenticity is not guaranteed.
+
+                            {% endif %}
+
+
+                        {% elif result_source == 'Screenshot OCR' %}
+
+                            {% if score >= 70 %}
+
+                                The extracted screenshot text contains
+                                multiple suspicious signals. Verify the
+                                original message and its source before
+                                taking any action.
+
+                            {% elif score >= 40 %}
+
+                                The extracted screenshot text contains
+                                some suspicious patterns. Check the original
+                                information before trusting or sharing it.
+
+                            {% else %}
+
+                                No major suspicious patterns were detected
+                                in the extracted screenshot text by the
+                                current RegionalGuard analysis.
+
+                            {% endif %}
+
+
+                        {% else %}
+
+                            {{ risk_description }}
+
+                        {% endif %}
+
+                    </p>
+
+
+                    <div class="category-text">
+
+                        Detected Category:
+
+                        <strong>
+                            {{ category }}
+                        </strong>
+
+                    </div>
+
+
+                    <!-- RESULT META -->
+
+                    <div class="result-meta">
+
+                        <div class="meta-box">
+
+                            <div class="meta-label">
+                                Selected Language
+                            </div>
+
+                            <div class="meta-value">
+                                {{ language_name }}
+                            </div>
+
+                        </div>
+
+                        <div class="meta-box">
+
+                            <div class="meta-label">
+                                Detection Type
+                            </div>
+
+                            <div class="meta-value">
+
+                                {% if result_source == 'Real-World News' %}
+
+                                    News Intelligence Analysis
+
+                                {% elif result_source == 'Social Media' %}
+
+                                    Social Media + News Verification
+
+                                {% elif result_source == 'Forwarded Message' %}
+
+                                    Forwarded Message + NLP Analysis
+
+                                {% elif result_source == 'Screenshot OCR' %}
+
+                                    OCR + NLP Analysis
+
+                                {% elif result_source == 'URL Analysis' %}
+
+                                    URL Threat Analysis
+
+                                {% else %}
+
+                                    NLP Pattern Analysis
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                        <div class="meta-box">
+
+                            <div class="meta-label">
+                                Confidence
+                            </div>
+
+                            <div class="meta-value">
+                                {{ confidence }}%
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             TWO COLUMN SECTION
+        ================================================== -->
+
+        <div class="result-grid">
+
+
+            <!-- LEFT COLUMN -->
+
+            <div>
+
+
+                <!-- ANALYZED CONTENT -->
+
+                <div class="result-card">
+
+                    <h3 class="card-title">
+
+                        {% if result_source == 'Real-World News' %}
+
+                            Analyzed News Content
+
+                        {% elif result_source == 'Social Media' %}
+
+                            Analyzed Social Media Post
+
+                        {% elif result_source == 'Forwarded Message' %}
+
+                            Original Forwarded Message
+
+                        {% elif result_source == 'Screenshot OCR' %}
+
+                            Extracted Screenshot Text
+
+                        {% else %}
+
+                            Analyzed Message
+
+                        {% endif %}
+
+                    </h3>
+
+                    <p class="card-subtitle">
+
+                        {% if result_source == 'Screenshot OCR' %}
+
+                            Text extracted from your uploaded screenshot using OCR
+
+                        {% elif result_source == 'Forwarded Message' and platform %}
+
+                            Forwarded content received through {{ platform }}
+
+                        {% elif result_source == 'Forwarded Message' %}
+
+                            Forwarded content submitted for RegionalGuard analysis
+
+                        {% else %}
+
+                            Content submitted for RegionalGuard analysis
+
+                        {% endif %}
+
+                    </p>
+
+                    <div class="message-box">
+
+                        {% if result_source == 'Forwarded Message' and forwarded_message %}
+
+                            {{ forwarded_message }}
+
+                        {% elif result_source == 'Social Media' and social_media_message %}
+
+                            {{ social_media_message }}
+
+                        {% elif analyzed_message %}
+
+                            {{ analyzed_message }}
+
+                        {% else %}
+
+                            {% if result_source == 'Screenshot OCR' %}
+                                No text could be extracted from the uploaded screenshot.
+                            {% else %}
+                                No message was provided.
+                            {% endif %}
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="message-footer">
+
+                        <span>
+
+                            {% if result_source == 'Screenshot OCR' %}
+                                Extracted using OCR
+                            {% elif result_source == 'Forwarded Message' %}
+                                Forwarded Message
+                            {% else %}
+                                Original content
+                            {% endif %}
+
+                        </span>
+
+                        <span>
+                            {{ analyzed_message|length }} characters
+                        </span>
+
+                    </div>
+
+                    {% if result_source == 'Forwarded Message' and platform %}
+
+                        <div class="message-footer">
+
+                            <span>
+                                Source Platform
+                            </span>
+
+                            <span>
+                                {{ platform }}
+                            </span>
+
+                        </div>
+
+                    {% endif %}
+
+                    {% if result_source == 'Screenshot OCR' and screenshot_filename %}
+
+                        <div class="message-footer">
+
+                            <span>
+                                Uploaded Screenshot
+                            </span>
+
+                            <span>
+                                {{ screenshot_filename }}
+                            </span>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- WHY FLAGGED -->
+
+                <div class="result-card">
+
+                    <h3 class="card-title">
+                        Why Was This Flagged?
+                    </h3>
+
+                    <p class="card-subtitle">
+                        RegionalGuard detected the following indicators
+                    </p>
+
+                    {% if indicators %}
+
+                        {% for indicator in indicators %}
+
+                            <div class="indicator">
+
+                                <div class="indicator-icon">
+                                    !
+                                </div>
+
+                                <div>
+
+                                    <h4>
+                                        {{ indicator.title }}
+                                    </h4>
+
+                                    <p>
+                                        {{ indicator.description }}
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="no-indicators">
+
+                            No major suspicious indicators were detected.
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- SUSPICIOUS PHRASES -->
+
+                <div class="result-card">
+
+                    <h3 class="card-title">
+                        Suspicious Phrases
+                    </h3>
+
+                    <p class="card-subtitle">
+                        Keywords or patterns that contributed to the analysis
+                    </p>
+
+                    {% if phrases %}
+
+                        <div class="phrase-list">
+
+                            {% for phrase in phrases %}
+
+                                <span class="phrase">
+                                    {{ phrase }}
+                                </span>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="no-indicators">
+
+                            No suspicious phrases detected.
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT COLUMN -->
+
+            <div>
+
+
+                <!-- =================================================
+                     RISK SCORE BREAKDOWN AND PIE CHART
+                ================================================== -->
+
+                <div class="result-card">
+
+                    <h3 class="card-title">
+                        Risk Score Breakdown
+                    </h3>
+
+                    <p class="card-subtitle">
+                        Actual scoring contributions identified during the analysis
+                    </p>
+
+
+                    <!-- OVERALL RISK SCORE -->
+
+                    <div class="breakdown-item">
+
+                        <div class="breakdown-header">
+
+                            <span>
+                                Overall Risk Score
+                            </span>
+
+                            <strong>
+                                {{ score }}/100
+                            </strong>
+
+                        </div>
+
+                        <div class="progress-track">
+
+                            <div
+                                class="progress-fill"
+                                style="width: {{ score }}%;"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PIE CHART -->
+
+                    <div class="risk-chart-section">
+
+                        <h4 class="risk-chart-title">
+                            Contribution Distribution
+                        </h4>
+
+                        {% if chart.total > 0 %}
+
+                            <div
+                                class="risk-pie-chart"
+                                role="img"
+                                aria-label="Pie chart showing the distribution of detected risk scoring contributions"
+                                style="background: conic-gradient(
+                                    {{ chart.segments|join(', ') }}
+                                );"
+                            ></div>
+
+                            <div class="risk-chart-total">
+
+                                Total Raw Contributions:
+
+                                <strong>
+                                    {{ chart.total }} points
+                                </strong>
+
+                            </div>
+
+                        {% else %}
+
+                            <div class="risk-chart-empty">
+
+                                <div class="risk-chart-empty-circle">
+                                    0
+                                </div>
+
+                                <p>
+                                    No scoring contributions detected.
+                                </p>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- CATEGORY CONTRIBUTIONS -->
+
+                    <div class="risk-contribution-section">
+
+                        <h4 class="risk-chart-title">
+                            Category-wise Contributions
+                        </h4>
+
+                        {% if chart.total > 0 %}
+
+                            {% for name, points in risk_breakdown.items() %}
+
+                                {% if points|int > 0 %}
+
+                                    {% set contribution =
+                                        (points|float / chart.total) * 100
+                                    %}
+
+                                    {% set color =
+                                        chart_colors[loop.index0 % (chart_colors|length)]
+                                    %}
+
+                                    <div class="breakdown-item">
+
+                                        <div class="breakdown-header">
+
+                                            <span>
+                                                {{ name }}
+                                            </span>
+
+                                            <strong>
+                                                {{ points }} points
+                                                ({{ "%.1f"|format(contribution) }}%)
+                                            </strong>
+
+                                        </div>
+
+                                        <div class="progress-track">
+
+                                            <div
+                                                class="progress-fill"
+                                                style="
+                                                    width: {{ contribution }}%;
+                                                    background: {{ color }};
+                                                "
+                                            ></div>
+
+                                        </div>
+
+                                    </div>
+
+                                {% endif %}
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <div class="no-indicators">
+                                No suspicious scoring contributions were detected.
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- BREAKDOWN DISCLAIMER -->
+
+                    <p class="risk-chart-note">
+
+                        Category percentages represent each category's share
+                        of the total raw scoring contributions. The overall risk
+                        score is separately capped at 100.
+
+                    </p>
+
+                </div>
+
+
+                <!-- SAFETY RECOMMENDATION -->
+
+                <div class="result-card safety-card">
+
+                    <div class="safety-content">
+
+                        <div class="safety-icon">
+                            🛡️
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Safety Recommendation
+                            </h3>
+
+                            {% if score >= 70 %}
+
+                                <p>
+
+                                    Do not share OTPs, passwords, PINs or
+                                    banking information. Avoid clicking
+                                    suspicious links and verify the information
+                                    through an official source.
+
+                                </p>
+
+                            {% elif score >= 40 %}
+
+                                <p>
+
+                                    Be careful before responding or sharing.
+                                    Verify the sender, information and links
+                                    using an official source before taking
+                                    any action.
+
+                                </p>
+
+                            {% else %}
+
+                                <p>
+
+                                    No major warning signs were detected.
+                                    However, always verify important
+                                    information before sharing personal
+                                    or financial details.
+
+                                </p>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             ACTION BUTTONS
+        ================================================== -->
+
+        <div class="result-actions">
+
+            {% if result_source == 'Real-World News' %}
+
+                <a
+                    href="/real-world-news"
+                    class="result-btn primary-btn"
+                >
+                    ← Analyze Another News Article
+                </a>
+
+            {% elif result_source == 'Social Media' %}
+
+                <a
+                    href="/social-post"
+                    class="result-btn primary-btn"
+                >
+                    ← Analyze Another Social Post
+                </a>
+
+            {% elif result_source == 'Forwarded Message' %}
+
+                <a
+                    href="/forwarded-message"
+                    class="result-btn primary-btn"
+                >
+                    ← Analyze Another Forwarded Message
+                </a>
+
+            {% elif result_source == 'Screenshot OCR' %}
+
+                <a
+                    href="/screenshot-ocr"
+                    class="result-btn primary-btn"
+                >
+                    ← Scan Another Screenshot
+                </a>
+
+            {% elif result_source == 'URL Analysis' %}
+
+                <a
+                    href="/check-url"
+                    class="result-btn primary-btn"
+                >
+                    ← Check Another URL
+                </a>
+
+            {% else %}
+
+                <a
+                    href="/check-message"
+                    class="result-btn primary-btn"
+                >
+                    ← Check Another Message
+                </a>
+
+            {% endif %}
+
+            <a
+                href="/dashboard"
+                class="result-btn secondary-btn"
+            >
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+{
+    "suspicious_keywords": [
+        "verify",
+        "claim",
+        "reward",
+        "winner",
+        "prize",
+        "login",
+        "account",
+        "update",
+        "payment",
+        "refund",
+        "bonus"
+    ],
+
+    "suspicious_extensions": [
+        ".xyz",
+        ".tk",
+        ".ml",
+        ".ga",
+        ".cf"
+    ],
+
+    "suspicious_patterns": [
+        "http://",
+        "@",
+        "bit.ly",
+        "tinyurl.com"
+    ]
+}

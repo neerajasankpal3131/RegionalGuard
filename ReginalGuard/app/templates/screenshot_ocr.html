@@ -1,0 +1,952 @@
+{% extends "base.html" %}
+
+{% block public_content %}
+
+<style>
+
+/* ============================================================
+   SCREENSHOT OCR PAGE
+   ============================================================ */
+
+.ocr-page {
+    min-height: calc(100vh - 74px);
+    padding: 40px 35px 60px;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.08), transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(16, 185, 129, 0.07), transparent 30%),
+        #f7f8fc;
+}
+
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.ocr-header {
+    max-width: 1200px;
+    margin: 0 auto 30px;
+}
+
+.ocr-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.ocr-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 8px;
+}
+
+.ocr-subtitle {
+    color: #6b7280;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.ocr-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border-radius: 999px;
+    background: #ecfdf5;
+    color: #047857;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ocr-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.12);
+}
+
+
+/* ============================================================
+   MAIN GRID
+   ============================================================ */
+
+.ocr-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.8fr);
+    gap: 24px;
+}
+
+
+/* ============================================================
+   UPLOAD CARD
+   ============================================================ */
+
+.ocr-upload-card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #e5e7eb;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.07);
+}
+
+.upload-area {
+    min-height: 390px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 20px;
+    background: linear-gradient(
+        145deg,
+        #f8fafc,
+        #ffffff
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px;
+    transition: 0.25s ease;
+    cursor: pointer;
+}
+
+.upload-area:hover {
+    border-color: #6366f1;
+    background: #f8f7ff;
+    transform: translateY(-2px);
+}
+
+.upload-content {
+    max-width: 500px;
+}
+
+.upload-icon {
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 20px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(
+        135deg,
+        #eef2ff,
+        #e0e7ff
+    );
+    font-size: 38px;
+}
+
+.upload-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 8px;
+}
+
+.upload-description {
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.upload-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 12px;
+    background: #111827;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.upload-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(17, 24, 39, 0.18);
+}
+
+.file-types {
+    margin-top: 18px;
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+
+/* ============================================================
+   IMAGE PREVIEW
+   ============================================================ */
+
+.preview-section {
+    display: none;
+}
+
+.preview-wrapper {
+    margin-top: 20px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    background: #f8fafc;
+}
+
+.preview-image {
+    width: 100%;
+    max-height: 430px;
+    object-fit: contain;
+    display: block;
+}
+
+.file-info {
+    padding: 13px 16px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: center;
+    font-size: 13px;
+}
+
+.file-name {
+    font-weight: 700;
+    color: #374151;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.file-size {
+    color: #9ca3af;
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   ANALYZE BUTTON
+   ============================================================ */
+
+.analyze-button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(
+        135deg,
+        #4f46e5,
+        #6366f1
+    );
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.analyze-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.25);
+}
+
+.change-image-button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: white;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+
+/* ============================================================
+   RIGHT INFORMATION CARD
+   ============================================================ */
+
+.ocr-info {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.info-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+}
+
+.info-card-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 15px;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-item-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #eef2ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-item-text strong {
+    display: block;
+    font-size: 13px;
+    color: #111827;
+    margin-bottom: 3px;
+}
+
+.info-item-text span {
+    display: block;
+    font-size: 12px;
+    color: #6b7280;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   LANGUAGE CARD
+   ============================================================ */
+
+.language-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.language-tag {
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: #f3f4f6;
+    color: #374151;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+    .ocr-container {
+        grid-template-columns: 1fr;
+    }
+
+    .ocr-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .ocr-page {
+        padding: 28px 18px 45px;
+    }
+
+    .ocr-header-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ocr-title {
+        font-size: 28px;
+    }
+
+    .ocr-upload-card {
+        padding: 18px;
+    }
+
+    .upload-area {
+        min-height: 320px;
+        padding: 20px;
+    }
+
+    .ocr-info {
+        display: flex;
+    }
+
+}
+
+
+/* ============================================================
+   HIDDEN FILE INPUT
+   ============================================================ */
+
+#screenshotInput {
+    display: none;
+}
+
+</style>
+
+
+<div class="ocr-page">
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <div class="ocr-header">
+
+        <div class="ocr-header-top">
+
+            <div>
+
+                <div class="ocr-title">
+                    Screenshot OCR
+                </div>
+
+                <div class="ocr-subtitle">
+                    Upload a screenshot of a suspicious message
+                    and let RegionalGuard extract and analyze
+                    the text using AI-powered OCR.
+                </div>
+
+            </div>
+
+            <div class="ocr-status">
+
+                <span class="ocr-status-dot"></span>
+
+                OCR Engine Online
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+
+    <div class="ocr-container">
+
+
+        <!-- =================================================
+             UPLOAD CARD
+             ================================================= -->
+
+        <div class="ocr-upload-card">
+
+            <!-- Upload Area -->
+
+            <div
+                class="upload-area"
+                id="uploadArea"
+                onclick="document.getElementById('screenshotInput').click();"
+            >
+
+                <div class="upload-content">
+
+                    <div class="upload-icon">
+                        📸
+                    </div>
+
+                    <div class="upload-title">
+                        Upload Screenshot
+                    </div>
+
+                    <div class="upload-description">
+                        Upload a screenshot containing a
+                        suspicious SMS, WhatsApp message,
+                        social media message, or other text.
+                    </div>
+
+                    <button
+                        type="button"
+                        class="upload-button"
+                        onclick="event.stopPropagation(); document.getElementById('screenshotInput').click();"
+                    >
+                        Choose Screenshot
+                    </button>
+
+                    <div class="file-types">
+                        PNG, JPG, JPEG • Maximum 10 MB
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Hidden File Input -->
+
+            <input
+                type="file"
+                id="screenshotInput"
+                accept="image/png,image/jpeg,image/jpg"
+            >
+
+
+            <!-- Preview -->
+
+            <div
+                class="preview-section"
+                id="previewSection"
+            >
+
+                <div class="preview-wrapper">
+
+                    <img
+                        id="previewImage"
+                        class="preview-image"
+                        alt="Screenshot Preview"
+                    >
+
+                    <div class="file-info">
+
+                        <div
+                            id="fileName"
+                            class="file-name"
+                        >
+                            screenshot.png
+                        </div>
+
+                        <div
+                            id="fileSize"
+                            class="file-size"
+                        >
+                            0 KB
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="analyze-button"
+                    onclick="analyzeScreenshot()"
+                >
+                    🔍 Extract & Analyze Message
+                </button>
+
+
+                <button
+                    type="button"
+                    class="change-image-button"
+                    onclick="changeScreenshot()"
+                >
+                    Choose Different Screenshot
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             INFORMATION
+             ================================================= -->
+
+        <div class="ocr-info">
+
+
+            <!-- How OCR Works -->
+
+            <div class="info-card">
+
+                <div class="info-card-title">
+                    How Screenshot Analysis Works
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-item-icon">
+                        📷
+                    </div>
+
+                    <div class="info-item-text">
+
+                        <strong>
+                            1. Upload
+                        </strong>
+
+                        <span>
+                            Upload a screenshot containing
+                            the message you want to verify.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-item-icon">
+                        🔎
+                    </div>
+
+                    <div class="info-item-text">
+
+                        <strong>
+                            2. OCR Extraction
+                        </strong>
+
+                        <span>
+                            Tesseract extracts text from
+                            the uploaded screenshot.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-item-icon">
+                        🧠
+                    </div>
+
+                    <div class="info-item-text">
+
+                        <strong>
+                            3. AI Analysis
+                        </strong>
+
+                        <span>
+                            RegionalGuard analyzes suspicious
+                            patterns in the extracted message.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-item-icon">
+                        🛡️
+                    </div>
+
+                    <div class="info-item-text">
+
+                        <strong>
+                            4. Risk Result
+                        </strong>
+
+                        <span>
+                            Receive a risk score, category,
+                            indicators, and safety guidance.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Supported Languages -->
+
+            <div class="info-card">
+
+                <div class="info-card-title">
+                    Supported OCR Languages
+                </div>
+
+                <div class="language-list">
+
+                    <span class="language-tag">
+                        🇬🇧 English
+                    </span>
+
+                    <span class="language-tag">
+                        🇮🇳 मराठी
+                    </span>
+
+                    <span class="language-tag">
+                        🇮🇳 हिन्दी
+                    </span>
+
+                    <span class="language-tag">
+                        Hinglish
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Privacy -->
+
+            <div class="info-card">
+
+                <div class="info-card-title">
+                    🔒 Privacy First
+                </div>
+
+                <div
+                    style="
+                    color:#6b7280;
+                    font-size:13px;
+                    line-height:1.7;
+                    "
+                >
+                    Your screenshot is processed for analysis.
+                    Avoid uploading screenshots containing
+                    passwords, OTPs, banking credentials, or
+                    other highly sensitive personal information.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ============================================================
+   SCREENSHOT SELECTION
+   ============================================================ */
+
+const screenshotInput =
+    document.getElementById("screenshotInput");
+
+const uploadArea =
+    document.getElementById("uploadArea");
+
+const previewSection =
+    document.getElementById("previewSection");
+
+const previewImage =
+    document.getElementById("previewImage");
+
+const fileName =
+    document.getElementById("fileName");
+
+const fileSize =
+    document.getElementById("fileSize");
+
+
+screenshotInput.addEventListener(
+    "change",
+    function () {
+
+        const file = this.files[0];
+
+        if (!file) {
+            return;
+        }
+
+
+        /* Check file type */
+
+        if (!file.type.startsWith("image/")) {
+
+            alert(
+                "Please select a PNG or JPG image."
+            );
+
+            this.value = "";
+
+            return;
+        }
+
+
+        /* Check file size */
+
+        const maxSize =
+            10 * 1024 * 1024;
+
+        if (file.size > maxSize) {
+
+            alert(
+                "The screenshot must be smaller than 10 MB."
+            );
+
+            this.value = "";
+
+            return;
+        }
+
+
+        /* Create preview */
+
+        const reader =
+            new FileReader();
+
+
+        reader.onload =
+            function (event) {
+
+                previewImage.src =
+                    event.target.result;
+
+                previewSection.style.display =
+                    "block";
+
+                uploadArea.style.display =
+                    "none";
+
+            };
+
+
+        reader.readAsDataURL(file);
+
+
+        /* File information */
+
+        fileName.textContent =
+            file.name;
+
+        fileSize.textContent =
+            formatFileSize(file.size);
+
+    }
+);
+
+
+/* ============================================================
+   FORMAT FILE SIZE
+   ============================================================ */
+
+function formatFileSize(bytes) {
+
+    if (bytes < 1024) {
+
+        return bytes + " B";
+
+    }
+
+    if (bytes < 1024 * 1024) {
+
+        return (
+            (bytes / 1024).toFixed(1)
+            + " KB"
+        );
+
+    }
+
+    return (
+        (bytes / (1024 * 1024)).toFixed(1)
+        + " MB"
+    );
+}
+
+
+/* ============================================================
+   CHANGE SCREENSHOT
+   ============================================================ */
+
+function changeScreenshot() {
+
+    screenshotInput.value = "";
+
+    previewSection.style.display =
+        "none";
+
+    uploadArea.style.display =
+        "flex";
+
+}
+
+
+/* ============================================================
+   ANALYZE SCREENSHOT
+   ============================================================ */
+
+function analyzeScreenshot() {
+
+    const file =
+        screenshotInput.files[0];
+
+
+    if (!file) {
+
+        alert(
+            "Please select a screenshot first."
+        );
+
+        return;
+    }
+
+
+    /* Create form */
+
+    const form =
+        document.createElement("form");
+
+    form.method = "POST";
+
+    form.action =
+        "/analyze-screenshot";
+
+    form.enctype =
+        "multipart/form-data";
+
+
+    /* Add screenshot */
+
+    const dataTransfer =
+        new DataTransfer();
+
+    dataTransfer.items.add(file);
+
+
+    const input =
+        document.createElement("input");
+
+    input.type = "file";
+
+    input.name = "screenshot";
+
+    input.files =
+        dataTransfer.files;
+
+
+    form.appendChild(input);
+
+
+    /* Submit */
+
+    document.body.appendChild(form);
+
+    form.submit();
+
+}
+
+</script>
+
+{% endblock %}

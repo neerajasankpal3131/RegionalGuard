@@ -1,0 +1,36 @@
+{
+    "categories": [
+        {
+            "name": "Financial Scam",
+            "description": "Messages involving suspicious payments, money transfers or banking requests."
+        },
+        {
+            "name": "Credential Scam",
+            "description": "Messages requesting OTPs, PINs, passwords or other sensitive information."
+        },
+        {
+            "name": "Lottery / Reward",
+            "description": "Messages claiming that the user has won a prize, lottery or reward."
+        },
+        {
+            "name": "Fake Job",
+            "description": "Suspicious job offers involving unrealistic earnings, fees or personal information."
+        },
+        {
+            "name": "Government Scheme",
+            "description": "Suspicious claims related to government benefits, subsidies or schemes."
+        },
+        {
+            "name": "Health Misinformation",
+            "description": "Potentially misleading health claims, miracle cures or guaranteed treatments."
+        },
+        {
+            "name": "Suspicious Link",
+            "description": "Messages containing potentially suspicious or deceptive links."
+        },
+        {
+            "name": "Needs Review",
+            "description": "Content that cannot be confidently classified and requires further verification."
+        }
+    ]
+}

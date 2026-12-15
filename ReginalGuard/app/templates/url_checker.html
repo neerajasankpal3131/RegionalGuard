@@ -1,0 +1,899 @@
+{% extends "base.html" %}
+
+{% block public_content %}
+
+<style>
+
+/* ============================================================
+   URL CHECKER PAGE
+   ============================================================ */
+
+.url-page {
+    min-height: calc(100vh - 74px);
+    padding: 40px 35px 60px;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.08), transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(16, 185, 129, 0.07), transparent 30%),
+        #f7f8fc;
+}
+
+.url-header {
+    max-width: 1200px;
+    margin: 0 auto 30px;
+}
+
+.url-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.url-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 8px;
+}
+
+.url-subtitle {
+    color: #6b7280;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.url-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border-radius: 999px;
+    background: #ecfdf5;
+    color: #047857;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.url-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.12);
+}
+
+
+/* ============================================================
+   MAIN GRID
+   ============================================================ */
+
+.url-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.8fr);
+    gap: 24px;
+}
+
+
+/* ============================================================
+   MAIN CARD
+   ============================================================ */
+
+.url-main-card {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #e5e7eb;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.07);
+}
+
+.url-card-heading {
+    font-size: 21px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 7px;
+}
+
+.url-card-description {
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+
+/* ============================================================
+   URL INPUT
+   ============================================================ */
+
+.url-input-wrapper {
+    position: relative;
+}
+
+.url-input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 58px;
+    padding: 16px 18px 16px 50px;
+    border: 1px solid #dbe1ea;
+    border-radius: 15px;
+    background: #f9fafb;
+    color: #111827;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.url-input:focus {
+    background: white;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.10);
+}
+
+.url-input::placeholder {
+    color: #9ca3af;
+}
+
+.url-input-icon {
+    position: absolute;
+    left: 18px;
+    top: 18px;
+    font-size: 20px;
+}
+
+
+/* ============================================================
+   EXAMPLE URLS
+   ============================================================ */
+
+.example-section {
+    margin-top: 22px;
+}
+
+.example-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+}
+
+.example-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.example-button {
+    border: 1px solid #e5e7eb;
+    background: #f8fafc;
+    color: #374151;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.example-button:hover {
+    border-color: #6366f1;
+    color: #4f46e5;
+    background: #eef2ff;
+}
+
+
+/* ============================================================
+   ANALYZE BUTTON
+   ============================================================ */
+
+.analyze-url-button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(
+        135deg,
+        #4f46e5,
+        #6366f1
+    );
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.analyze-url-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.25);
+}
+
+
+/* ============================================================
+   ANALYSIS FEATURES
+   ============================================================ */
+
+.analysis-features {
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.analysis-feature {
+    padding: 15px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px solid #eef2f7;
+}
+
+.analysis-feature-icon {
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.analysis-feature strong {
+    display: block;
+    font-size: 13px;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.analysis-feature span {
+    display: block;
+    font-size: 11px;
+    color: #6b7280;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   RIGHT SIDE
+   ============================================================ */
+
+.url-info {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.info-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+}
+
+.info-card-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 15px;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-item-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #eef2ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-item-text strong {
+    display: block;
+    font-size: 13px;
+    color: #111827;
+    margin-bottom: 3px;
+}
+
+.info-item-text span {
+    display: block;
+    font-size: 12px;
+    color: #6b7280;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   SAFETY CARD
+   ============================================================ */
+
+.safety-card {
+    background: linear-gradient(
+        135deg,
+        #eef2ff,
+        #f8fafc
+    );
+    border: 1px solid #e0e7ff;
+}
+
+.safety-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.safety-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #312e81;
+    margin-bottom: 7px;
+}
+
+.safety-text {
+    font-size: 12px;
+    color: #4b5563;
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+    .url-container {
+        grid-template-columns: 1fr;
+    }
+
+    .url-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .url-page {
+        padding: 28px 18px 45px;
+    }
+
+    .url-header-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .url-title {
+        font-size: 28px;
+    }
+
+    .url-main-card {
+        padding: 20px;
+    }
+
+    .url-info {
+        display: flex;
+    }
+
+    .analysis-features {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+
+
+<div class="url-page">
+
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <div class="url-header">
+
+        <div class="url-header-top">
+
+            <div>
+
+                <div class="url-title">
+                    Check URL
+                </div>
+
+                <div class="url-subtitle">
+                    Analyze suspicious links and identify
+                    potentially risky URL patterns before
+                    opening them.
+                </div>
+
+            </div>
+
+            <div class="url-status">
+
+                <span class="url-status-dot"></span>
+
+                URL Analyzer Online
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+
+    <div class="url-container">
+
+
+        <!-- =================================================
+             URL INPUT CARD
+             ================================================= -->
+
+        <div class="url-main-card">
+
+            <div class="url-card-heading">
+                Analyze a Suspicious URL
+            </div>
+
+            <div class="url-card-description">
+                Paste a website link below. RegionalGuard
+                will examine its structure and identify
+                patterns that may require additional caution.
+            </div>
+
+
+            <!-- URL INPUT -->
+
+            <div class="url-input-wrapper">
+
+                <span class="url-input-icon">
+                    🔗
+                </span>
+
+                <input
+                    type="url"
+                    id="urlInput"
+                    class="url-input"
+                    placeholder="https://example.com"
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <!-- EXAMPLES -->
+
+            <div class="example-section">
+
+                <div class="example-title">
+                    Try an example
+                </div>
+
+                <div class="example-list">
+
+                    <button
+                        type="button"
+                        class="example-button"
+                        onclick="setExample('https://example.com')"
+                    >
+                        Normal Website
+                    </button>
+
+                    <button
+                        type="button"
+                        class="example-button"
+                        onclick="setExample('http://example.com/login')"
+                    >
+                        No HTTPS
+                    </button>
+
+                    <button
+                        type="button"
+                        class="example-button"
+                        onclick="setExample('https://bit.ly/example')"
+                    >
+                        Shortened URL
+                    </button>
+
+                    <button
+                        type="button"
+                        class="example-button"
+                        onclick="setExample('https://example.com/verify-account-otp')"
+                    >
+                        Suspicious Pattern
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ANALYZE BUTTON -->
+
+            <button
+                type="button"
+                class="analyze-url-button"
+                onclick="analyzeURL()"
+            >
+                🔍 Analyze URL
+            </button>
+
+
+            <!-- ANALYSIS FEATURES -->
+
+            <div class="analysis-features">
+
+                <div class="analysis-feature">
+
+                    <div class="analysis-feature-icon">
+                        🔒
+                    </div>
+
+                    <strong>
+                        HTTPS Check
+                    </strong>
+
+                    <span>
+                        Checks whether the URL uses
+                        encrypted HTTPS.
+                    </span>
+
+                </div>
+
+
+                <div class="analysis-feature">
+
+                    <div class="analysis-feature-icon">
+                        🔗
+                    </div>
+
+                    <strong>
+                        Link Structure
+                    </strong>
+
+                    <span>
+                        Examines unusual URL structures
+                        and patterns.
+                    </span>
+
+                </div>
+
+
+                <div class="analysis-feature">
+
+                    <div class="analysis-feature-icon">
+                        ⚠️
+                    </div>
+
+                    <strong>
+                        Risk Patterns
+                    </strong>
+
+                    <span>
+                        Detects suspicious keywords and
+                        URL characteristics.
+                    </span>
+
+                </div>
+
+
+                <div class="analysis-feature">
+
+                    <div class="analysis-feature-icon">
+                        🛡️
+                    </div>
+
+                    <strong>
+                        Risk Score
+                    </strong>
+
+                    <span>
+                        Generates a risk level and
+                        supporting indicators.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             INFORMATION
+             ================================================= -->
+
+        <div class="url-info">
+
+
+            <!-- How It Works -->
+
+            <div class="info-card">
+
+                <div class="info-card-title">
+                    How URL Analysis Works
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-item-icon">
+                        🔗
+                    </div>
+
+                    <div class="info-item-text">
+
+                        <strong>
+                            1. Paste URL
+                        </strong>
+
+                        <span>
+                            Enter the suspicious link you
+                            want to examine.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-item-icon">
+                        🔎
+                    </div>
+
+                    <div class="info-item-text">
+
+                        <strong>
+                            2. Analyze Structure
+                        </strong>
+
+                        <span>
+                            RegionalGuard examines the URL
+                            and its domain structure.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-item-icon">
+                        🧠
+                    </div>
+
+                    <div class="info-item-text">
+
+                        <strong>
+                            3. Detect Patterns
+                        </strong>
+
+                        <span>
+                            Suspicious URL characteristics
+                            are identified.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-item-icon">
+                        🛡️
+                    </div>
+
+                    <div class="info-item-text">
+
+                        <strong>
+                            4. Get Risk Result
+                        </strong>
+
+                        <span>
+                            Receive a risk score and
+                            explanation.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Checks -->
+
+            <div class="info-card">
+
+                <div class="info-card-title">
+                    What We Check
+                </div>
+
+                <div class="info-item">
+
+                    <div class="info-item-icon">
+                        🔐
+                    </div>
+
+                    <div class="info-item-text">
+
+                        <strong>
+                            Security
+                        </strong>
+
+                        <span>
+                            HTTPS and URL security patterns.
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="info-item">
+
+                    <div class="info-item-icon">
+                        🌐
+                    </div>
+
+                    <div class="info-item-text">
+
+                        <strong>
+                            Domain
+                        </strong>
+
+                        <span>
+                            Domain and subdomain structure.
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="info-item">
+
+                    <div class="info-item-icon">
+                        ⚡
+                    </div>
+
+                    <div class="info-item-text">
+
+                        <strong>
+                            Short Links
+                        </strong>
+
+                        <span>
+                            Common URL-shortening services.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Safety -->
+
+            <div class="info-card safety-card">
+
+                <div class="safety-icon">
+                    🛡️
+                </div>
+
+                <div class="safety-title">
+                    Stay Safe Online
+                </div>
+
+                <div class="safety-text">
+                    A URL score is a warning signal, not proof
+                    that a website is malicious. Always verify
+                    the source before entering passwords,
+                    OTPs, banking information, or other
+                    sensitive details.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ============================================================
+   SET EXAMPLE
+   ============================================================ */
+
+function setExample(url) {
+
+    document.getElementById(
+        "urlInput"
+    ).value = url;
+
+}
+
+
+/* ============================================================
+   ANALYZE URL
+   ============================================================ */
+
+function analyzeURL() {
+
+    const url =
+        document.getElementById(
+            "urlInput"
+        ).value.trim();
+
+
+    if (!url) {
+
+        alert(
+            "Please enter a URL before analyzing."
+        );
+
+        document.getElementById(
+            "urlInput"
+        ).focus();
+
+        return;
+    }
+
+
+    /* Create POST form */
+
+    const form =
+        document.createElement("form");
+
+    form.method = "POST";
+
+    form.action =
+        "/analyze-url";
+
+
+    /* URL input */
+
+    const input =
+        document.createElement("input");
+
+    input.type = "hidden";
+
+    input.name = "url";
+
+    input.value = url;
+
+
+    form.appendChild(input);
+
+
+    document.body.appendChild(form);
+
+    form.submit();
+
+}
+
+</script>
+
+{% endblock %}

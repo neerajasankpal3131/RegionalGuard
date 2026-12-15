@@ -1,0 +1,1184 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+RegionalGuard | Analytics
+{% endblock %}
+
+{% block public_content %}
+
+<div class="dashboard-page analytics-page">
+
+    <!-- =================================================
+         MAIN CONTENT WITHOUT SIDEBAR
+    ================================================== -->
+
+    <main class="dashboard-main" style="width:100%; max-width:1600px; margin:0 auto; padding:30px 40px;">
+
+        <!-- TOP BAR -->
+
+        <header class="dashboard-topbar">
+
+            <div class="dashboard-welcome">
+
+                <div class="dashboard-mini-label">
+                    REGIONALGUARD
+                </div>
+
+                <h1>Analytics</h1>
+
+                <p>
+                    Understand your scan activity and
+                    identify patterns in analyzed content.
+                </p>
+
+            </div>
+
+            <div class="dashboard-top-actions">
+
+                <div class="language-selector">
+                    <span>🌐</span>
+
+                    <select id="dashboardLanguage">
+                        <option value="english">English</option>
+                        <option value="marathi">मराठी</option>
+                        <option value="hindi">हिन्दी</option>
+                        <option value="hinglish">Hinglish</option>
+                    </select>
+                </div>
+
+                <button
+                    type="button"
+                    class="notification-btn"
+                    aria-label="Notifications">
+                    🔔
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="dashboard-user">
+                    <div class="dashboard-avatar">RG</div>
+
+                    <div class="dashboard-user-info">
+                        <strong>RegionalGuard User</strong>
+                        <span>Protected Account</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             PAGE HEADING
+        ================================================== -->
+
+        <section class="section-title-row">
+
+            <div>
+                <div class="dashboard-mini-label">
+                    ANALYTICS CENTER
+                </div>
+
+                <h2>Scan Insights</h2>
+
+                <p>
+                    A clear overview of your recorded scans,
+                    risk distribution and detection activity.
+                </p>
+            </div>
+
+            <a href="/dashboard" class="detection-action">
+                ← Dashboard
+            </a>
+
+        </section>
+
+
+        <!-- =================================================
+             CUSTOM DATE RANGE FILTER
+        ================================================== -->
+
+        <section class="dashboard-panel date-filter-panel">
+
+            <div class="panel-heading">
+
+                <div class="panel-icon">📅</div>
+
+                <div>
+                    <h2>Filter Analytics</h2>
+
+                    <p>
+                        Choose a date range to explore your scan records.
+                    </p>
+                </div>
+
+            </div>
+
+
+            {% if filter_error %}
+
+            <p class="date-filter-error">
+                {{ filter_error }}
+            </p>
+
+            {% endif %}
+
+
+            <form
+                method="GET"
+                action="/analytics"
+                class="date-filter-form">
+
+                <div class="date-filter-field">
+
+                    <label for="start_date">
+                        Start Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="start_date"
+                        name="start_date"
+                        value="{{ start_date }}"
+                        max="{{ end_date or '' }}"
+                    >
+
+                </div>
+
+
+                <div class="date-filter-field">
+
+                    <label for="end_date">
+                        End Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="end_date"
+                        name="end_date"
+                        value="{{ end_date }}"
+                        min="{{ start_date or '' }}"
+                    >
+
+                </div>
+
+
+                <div class="date-filter-actions">
+
+                    <button
+                        type="submit"
+                        class="date-apply-btn">
+
+                        Apply Filter
+
+                    </button>
+
+                    <a
+                        href="/analytics"
+                        class="date-reset-btn">
+
+                        Reset
+
+                    </a>
+
+                </div>
+
+            </form>
+
+
+            {% if start_date or end_date %}
+
+            <p class="date-filter-status">
+
+                Showing records
+
+                {% if start_date %}
+                    from <strong>{{ start_date }}</strong>
+                {% endif %}
+
+                {% if end_date %}
+                    to <strong>{{ end_date }}</strong>
+                {% endif %}
+
+            </p>
+
+            {% else %}
+
+            <p class="date-filter-status">
+                Showing all available scan records.
+            </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- =================================================
+             STATISTICS
+        ================================================== -->
+
+        <section class="dashboard-stats">
+
+            <div class="dashboard-stat">
+
+                <div class="dashboard-stat-top">
+
+                    <div>
+                        <small>TOTAL SCANS</small>
+
+                        <h2>
+                            {{ total_scans|default(0, true) }}
+                        </h2>
+
+                        <span class="stat-change">
+                            Matching analysis records
+                        </span>
+                    </div>
+
+                    <div class="dashboard-stat-icon">◉</div>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat">
+
+                <div class="dashboard-stat-top">
+
+                    <div>
+                        <small>HIGH RISK</small>
+
+                        <h2>
+                            {{ high_risk|default(0, true) }}
+                        </h2>
+
+                        <span class="stat-change danger">
+                            Requires attention
+                        </span>
+                    </div>
+
+                    <div class="dashboard-stat-icon">⚠</div>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat">
+
+                <div class="dashboard-stat-top">
+
+                    <div>
+                        <small>CAUTION</small>
+
+                        <h2>
+                            {{ caution|default(0, true) }}
+                        </h2>
+
+                        <span class="stat-change warning">
+                            Review recommended
+                        </span>
+                    </div>
+
+                    <div class="dashboard-stat-icon">!</div>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat">
+
+                <div class="dashboard-stat-top">
+
+                    <div>
+                        <small>SAFE</small>
+
+                        <h2>
+                            {{ safe|default(0, true) }}
+                        </h2>
+
+                        <span class="stat-change safe">
+                            No major concerns
+                        </span>
+                    </div>
+
+                    <div class="dashboard-stat-icon">✓</div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             RISK, SCAN TYPE AND LANGUAGE CHARTS
+        ================================================== -->
+
+        <section class="dashboard-lower-grid analytics-chart-grid">
+
+
+            <!-- RISK DISTRIBUTION -->
+
+            <div class="dashboard-panel chart-panel">
+
+                <div class="panel-heading">
+
+                    <div class="panel-icon">◉</div>
+
+                    <div>
+                        <h2>Risk Distribution</h2>
+                        <p>Overview of detected risk levels.</p>
+                    </div>
+
+                </div>
+
+
+                {% if total_scans > 0 %}
+
+                <div class="chart-container doughnut-container">
+                    <canvas id="riskChart"></canvas>
+                </div>
+
+                {% else %}
+
+                <div class="empty-state">
+                    <div class="empty-icon">📊</div>
+                    <p>No risk data available for this period.</p>
+                </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- SCAN TYPE DISTRIBUTION -->
+
+            <div class="dashboard-panel chart-panel">
+
+                <div class="panel-heading">
+
+                    <div class="panel-icon">◫</div>
+
+                    <div>
+                        <h2>Scan Type Distribution</h2>
+                        <p>Recorded scans by analysis type.</p>
+                    </div>
+
+                </div>
+
+
+                {% if total_scans > 0 %}
+
+                <div class="chart-container">
+                    <canvas id="scanTypeChart"></canvas>
+                </div>
+
+                {% else %}
+
+                <div class="empty-state">
+                    <div class="empty-icon">📈</div>
+                    <p>No scan activity available for this period.</p>
+                </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- LANGUAGE DISTRIBUTION -->
+
+            <div class="dashboard-panel chart-panel">
+
+                <div class="panel-heading">
+
+                    <div class="panel-icon">🌐</div>
+
+                    <div>
+                        <h2>Language Distribution</h2>
+                        <p>Languages used in recorded scans.</p>
+                    </div>
+
+                </div>
+
+
+                {% if total_scans > 0 %}
+
+                <div class="chart-container">
+                    <canvas id="languageChart"></canvas>
+                </div>
+
+                {% else %}
+
+                <div class="empty-state">
+                    <div class="empty-icon">🌐</div>
+                    <p>No language data available for this period.</p>
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             SCAN ACTIVITY OVER TIME
+        ================================================== -->
+
+        <section class="dashboard-panel scan-timeline-panel">
+
+            <div class="panel-heading">
+
+                <div class="panel-icon">📈</div>
+
+                <div>
+                    <h2>Scan Activity Over Time</h2>
+
+                    <p>
+                        Monitor how your scan activity changes over time.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="activity-chart-header">
+
+                <div>
+
+                    <span class="activity-chart-label">
+                        TOTAL SCANS
+                    </span>
+
+                    <h2 id="activityTotal">
+                        {{ scan_activity["daily"]["values"]|sum }}
+                    </h2>
+
+                    <p id="activityPeriodText">
+                        Scans during the selected period
+                    </p>
+
+                </div>
+
+
+                <div class="activity-filter">
+
+                    <button
+                        type="button"
+                        class="activity-filter-btn active"
+                        data-period="daily">
+                        Daily
+                    </button>
+
+                    <button
+                        type="button"
+                        class="activity-filter-btn"
+                        data-period="weekly">
+                        Weekly
+                    </button>
+
+                    <button
+                        type="button"
+                        class="activity-filter-btn"
+                        data-period="monthly">
+                        Monthly
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="chart-container activity-line-container">
+
+                <canvas id="activityChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             RECENT ACTIVITY
+        ================================================== -->
+
+        <section class="dashboard-panel">
+
+            <div class="panel-heading">
+
+                <div class="panel-icon">◷</div>
+
+                <div>
+                    <h2>Recent Scan Activity</h2>
+
+                    <p>
+                        Your latest RegionalGuard analyses
+                        {% if start_date or end_date %}
+                            within the selected date range.
+                        {% else %}
+                            across all available records.
+                        {% endif %}
+                    </p>
+
+                </div>
+
+                <a href="/history">View All →</a>
+
+            </div>
+
+
+            {% if scans %}
+
+            <div class="activity-table">
+
+                <div class="activity-row activity-header">
+
+                    <div>TYPE</div>
+                    <div>CATEGORY</div>
+                    <div>RISK</div>
+                    <div>SCORE</div>
+                    <div>DATE</div>
+
+                </div>
+
+
+                {% for scan in scans[:10] %}
+
+                <div class="activity-row">
+
+                    <div>
+                        {{ scan["scan_type"] or "Scan" }}
+                    </div>
+
+                    <div>
+                        {{ scan["category"] or "General Analysis" }}
+                    </div>
+
+                    <div>
+
+                        {% if scan["risk_level"] == "High Risk" %}
+
+                            <span class="detection-badge danger">
+                                HIGH RISK
+                            </span>
+
+                        {% elif scan["risk_level"] == "Caution" %}
+
+                            <span class="detection-badge warning">
+                                CAUTION
+                            </span>
+
+                        {% elif scan["risk_level"] == "Safe" %}
+
+                            <span class="detection-badge safe">
+                                SAFE
+                            </span>
+
+                        {% else %}
+
+                            <span class="detection-badge warning">
+                                {{ scan["risk_level"] or "UNKNOWN" }}
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            {{ scan["score"]|default(0, true)|round|int }}
+                        </strong>
+
+                        /100
+
+                    </div>
+
+
+                    <div>
+                        {{ scan["created_at"] or "—" }}
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <div class="empty-icon">📋</div>
+
+                <p>
+                    No scan records found for the selected period.
+                </p>
+
+                <a href="/check-message" class="detection-action">
+                    Analyze a Message →
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- =================================================
+             SAFETY REMINDER
+        ================================================== -->
+
+        <section class="dashboard-alert">
+
+            <div class="alert-icon">🛡</div>
+
+            <div>
+
+                <strong>
+                    Stay Alert. Think Before You Click.
+                </strong>
+
+                <p>
+                    Analytics summarize recorded scans.
+                    Always verify important information through
+                    reliable sources before trusting or sharing it.
+                </p>
+
+            </div>
+
+            <a href="/history">
+                View Full History →
+            </a>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="dashboard-footer">
+            <p>© RegionalGuard | Think Before You Click.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     CHART.JS LIBRARY
+====================================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+
+<!-- =====================================================
+     CHART DATA AND INITIALIZATION
+====================================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const totalScans = {{ total_scans|default(0, true)|tojson }};
+
+    if (typeof Chart === "undefined") {
+        console.error("RegionalGuard: Chart.js could not be loaded.");
+        return;
+    }
+
+
+    // =================================================
+    // RISK DISTRIBUTION
+    // =================================================
+
+    const riskCanvas = document.getElementById("riskChart");
+
+    if (riskCanvas) {
+
+        new Chart(riskCanvas, {
+
+            type: "doughnut",
+
+            data: {
+
+                labels: ["Safe", "Caution", "High Risk"],
+
+                datasets: [{
+
+                    data: [
+                        {{ risk_distribution["Safe"]|tojson }},
+                        {{ risk_distribution["Caution"]|tojson }},
+                        {{ risk_distribution["High Risk"]|tojson }}
+                    ],
+
+                    backgroundColor: [
+                        "#16a36a",
+                        "#f2a93b",
+                        "#e05252"
+                    ],
+
+                    borderWidth: 0,
+                    hoverOffset: 8
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+                maintainAspectRatio: false,
+
+                cutout: "68%",
+
+                plugins: {
+
+                    legend: {
+
+                        position: "bottom",
+
+                        labels: {
+                            usePointStyle: true,
+                            padding: 20
+                        }
+
+                    },
+
+                    tooltip: {
+
+                        callbacks: {
+
+                            label: function(context) {
+
+                                return context.label + ": " +
+                                    context.raw + " scans";
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    }
+
+
+    // =================================================
+    // SCAN TYPE DISTRIBUTION
+    // =================================================
+
+    const scanCanvas = document.getElementById("scanTypeChart");
+
+    if (scanCanvas) {
+
+        new Chart(scanCanvas, {
+
+            type: "bar",
+
+            data: {
+
+                labels: {{ scan_type_distribution.keys()|list|tojson }},
+
+                datasets: [{
+
+                    label: "Total Scans",
+
+                    data: {{ scan_type_distribution.values()|list|tojson }},
+
+                    backgroundColor: "#398b70",
+
+                    borderRadius: 7,
+
+                    maxBarThickness: 38
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+                        display: false
+                    }
+
+                },
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true,
+
+                        ticks: {
+                            precision: 0
+                        },
+
+                        grid: {
+                            color: "#edf0ee"
+                        }
+
+                    },
+
+                    x: {
+
+                        grid: {
+                            display: false
+                        },
+
+                        ticks: {
+                            maxRotation: 35,
+                            minRotation: 0
+                        }
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    }
+
+
+    // =================================================
+    // LANGUAGE DISTRIBUTION
+    // =================================================
+
+    const languageCanvas = document.getElementById("languageChart");
+
+    if (languageCanvas) {
+
+        new Chart(languageCanvas, {
+
+            type: "bar",
+
+            data: {
+
+                labels: {{ language_distribution.keys()|list|tojson }},
+
+                datasets: [{
+
+                    label: "Language Scans",
+
+                    data: {{ language_distribution.values()|list|tojson }},
+
+                    backgroundColor: [
+                        "#398b70",
+                        "#6596c8",
+                        "#a18acb",
+                        "#e2a34e"
+                    ],
+
+                    borderRadius: 7,
+
+                    maxBarThickness: 45
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+                        display: false
+                    }
+
+                },
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true,
+
+                        ticks: {
+                            precision: 0
+                        },
+
+                        grid: {
+                            color: "#edf0ee"
+                        }
+
+                    },
+
+                    x: {
+
+                        grid: {
+                            display: false
+                        }
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    }
+
+
+    // =================================================
+    // SCAN ACTIVITY OVER TIME
+    // =================================================
+
+    const activityCanvas = document.getElementById("activityChart");
+
+    if (activityCanvas) {
+
+        const activityData = {{ scan_activity|tojson }};
+
+        const activityTotal = document.getElementById("activityTotal");
+
+        const activityPeriodText =
+            document.getElementById("activityPeriodText");
+
+        const filterButtons =
+            document.querySelectorAll(".activity-filter-btn");
+
+
+        const periodDescriptions = {
+
+            daily: "Daily scan activity in the selected period",
+
+            weekly: "Weekly scan activity in the selected period",
+
+            monthly: "Monthly scan activity in the selected period"
+
+        };
+
+
+        let activityChart = new Chart(activityCanvas, {
+
+            type: "line",
+
+            data: {
+
+                labels: activityData.daily.labels,
+
+                datasets: [{
+
+                    label: "Total Scans",
+
+                    data: activityData.daily.values,
+
+                    borderColor: "#398b70",
+
+                    backgroundColor: "rgba(57, 139, 112, 0.12)",
+
+                    fill: true,
+
+                    tension: 0.35,
+
+                    pointRadius: 4,
+
+                    pointHoverRadius: 7,
+
+                    pointBackgroundColor: "#398b70",
+
+                    borderWidth: 3
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                interaction: {
+                    intersect: false,
+                    mode: "index"
+                },
+
+                plugins: {
+
+                    legend: {
+                        display: false
+                    },
+
+                    tooltip: {
+
+                        callbacks: {
+
+                            label: function(context) {
+                                return "Scans: " + context.raw;
+                            }
+
+                        }
+
+                    }
+
+                },
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true,
+
+                        ticks: {
+                            precision: 0
+                        },
+
+                        grid: {
+                            color: "#edf0ee"
+                        }
+
+                    },
+
+                    x: {
+
+                        grid: {
+                            display: false
+                        }
+
+                    }
+
+                }
+
+            }
+
+        });
+
+
+        // =============================================
+        // PERIOD FILTER BUTTONS
+        // =============================================
+
+        filterButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                const selectedPeriod = this.dataset.period;
+
+                const selectedData = activityData[selectedPeriod];
+
+                if (!selectedData) {
+                    return;
+                }
+
+
+                filterButtons.forEach(function(item) {
+                    item.classList.remove("active");
+                });
+
+                this.classList.add("active");
+
+
+                activityChart.data.labels = selectedData.labels;
+
+                activityChart.data.datasets[0].data =
+                    selectedData.values;
+
+                activityChart.update();
+
+
+                const periodTotal = selectedData.values.reduce(
+                    function(total, value) {
+                        return total + value;
+                    },
+                    0
+                );
+
+                activityTotal.textContent = periodTotal;
+
+                activityPeriodText.textContent =
+                    periodDescriptions[selectedPeriod];
+
+            });
+
+        });
+
+    }
+
+
+    // =================================================
+    // EMPTY DATA HANDLING
+    // =================================================
+
+    if (totalScans === 0) {
+
+        console.info(
+            "RegionalGuard: No scan records available for this period."
+        );
+
+    }
+
+});
+
+</script>
+
+
+<!-- =====================================================
+     LANGUAGE PREFERENCE
+====================================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const languageSelector =
+        document.getElementById("dashboardLanguage");
+
+    if (!languageSelector) {
+        return;
+    }
+
+    try {
+
+        const savedLanguage =
+            localStorage.getItem("regionalguard_language");
+
+        if (savedLanguage) {
+            languageSelector.value = savedLanguage;
+        }
+
+        languageSelector.addEventListener("change", function () {
+
+            localStorage.setItem(
+                "regionalguard_language",
+                this.value
+            );
+
+        });
+
+    } catch (error) {
+
+        console.warn(
+            "Language preference storage is unavailable."
+        );
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,1162 @@
+{% extends "base.html" %}
+
+{% block public_content %}
+
+<style>
+
+    /* =====================================================
+       FORWARDED MESSAGE PAGE
+    ===================================================== */
+
+    .forwarded-page {
+        max-width: 1250px;
+        margin: 0 auto;
+        padding: 55px 25px 80px;
+    }
+
+    .forwarded-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 35px;
+    }
+
+    .forwarded-title-area h1 {
+        font-size: 42px;
+        font-weight: 800;
+        margin: 0 0 8px;
+        letter-spacing: -1px;
+    }
+
+    .forwarded-title-area p {
+        margin: 0;
+        color: #6b7280;
+        font-size: 16px;
+    }
+
+    .online-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: #f0fdf4;
+        color: #15803d;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .online-dot {
+        width: 8px;
+        height: 8px;
+        background: #22c55e;
+        border-radius: 50%;
+    }
+
+
+    /* =====================================================
+       MAIN GRID
+    ===================================================== */
+
+    .forwarded-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.8fr);
+        gap: 25px;
+        align-items: start;
+    }
+
+
+    /* =====================================================
+       MAIN CARD
+    ===================================================== */
+
+    .forwarded-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 24px;
+        padding: 30px;
+        box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
+    }
+
+    .card-heading {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-bottom: 25px;
+    }
+
+    .card-icon {
+        width: 46px;
+        height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        background: #f3f4ff;
+        font-size: 22px;
+    }
+
+    .card-heading h2 {
+        margin: 0;
+        font-size: 21px;
+        font-weight: 800;
+    }
+
+    .card-heading p {
+        margin: 4px 0 0;
+        color: #6b7280;
+        font-size: 13px;
+    }
+
+
+    /* =====================================================
+       PLATFORM
+    ===================================================== */
+
+    .field-label {
+        display: block;
+        margin-bottom: 9px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #374151;
+    }
+
+    .platform-select {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid #dfe3ea;
+        border-radius: 13px;
+        background: #ffffff;
+        font-size: 14px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.2s ease;
+        margin-bottom: 22px;
+    }
+
+    .platform-select:focus {
+        border-color: #7c3aed;
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+    }
+
+
+    /* =====================================================
+       MESSAGE BOX
+    ===================================================== */
+
+    .message-wrapper {
+        position: relative;
+    }
+
+    .message-box {
+        width: 100%;
+        min-height: 260px;
+        resize: vertical;
+        padding: 18px;
+        border: 1px solid #dfe3ea;
+        border-radius: 16px;
+        background: #fafafa;
+        color: #111827;
+        font-family: inherit;
+        font-size: 15px;
+        line-height: 1.7;
+        outline: none;
+        transition: 0.2s ease;
+        box-sizing: border-box;
+    }
+
+    .message-box:focus {
+        background: #ffffff;
+        border-color: #7c3aed;
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+    }
+
+    .message-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 9px;
+    }
+
+    .character-count {
+        color: #9ca3af;
+        font-size: 12px;
+    }
+
+    .clear-button {
+        border: none;
+        background: transparent;
+        color: #6b7280;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .clear-button:hover {
+        color: #7c3aed;
+    }
+
+
+    /* =====================================================
+       AUTOMATIC LANGUAGE DETECTION
+    ===================================================== */
+
+    .language-detection {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        margin-top: 20px;
+        padding: 16px 18px;
+        border: 1px solid #e5e7eb;
+        border-radius: 15px;
+        background: #f9fafb;
+    }
+
+    .language-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .language-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ede9fe;
+        font-size: 18px;
+    }
+
+    .language-text strong {
+        display: block;
+        font-size: 13px;
+        color: #374151;
+        margin-bottom: 3px;
+    }
+
+    .language-text span {
+        font-size: 12px;
+        color: #9ca3af;
+    }
+
+    .detected-language {
+        padding: 7px 13px;
+        border-radius: 999px;
+        background: #ede9fe;
+        color: #6d28d9;
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+
+    /* =====================================================
+       ANALYZE BUTTON
+    ===================================================== */
+
+    .analyze-button {
+        width: 100%;
+        margin-top: 23px;
+        padding: 15px 20px;
+        border: none;
+        border-radius: 14px;
+        background: #111827;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .analyze-button:hover {
+        transform: translateY(-2px);
+        background: #7c3aed;
+        box-shadow: 0 10px 25px rgba(124, 58, 237, 0.2);
+    }
+
+
+    /* =====================================================
+       ERROR
+    ===================================================== */
+
+    .error-message {
+        margin-bottom: 20px;
+        padding: 13px 16px;
+        border-radius: 12px;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+
+    /* =====================================================
+       RIGHT SIDE
+    ===================================================== */
+
+    .side-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 22px;
+        padding: 24px;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+
+    .side-card h3 {
+        margin: 0 0 17px;
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    .step {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 17px;
+    }
+
+    .step:last-child {
+        margin-bottom: 0;
+    }
+
+    .step-number {
+        min-width: 28px;
+        height: 28px;
+        border-radius: 9px;
+        background: #f3f4ff;
+        color: #6d28d9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .step-text strong {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 3px;
+    }
+
+    .step-text span {
+        display: block;
+        font-size: 12px;
+        line-height: 1.5;
+        color: #6b7280;
+    }
+
+
+    /* =====================================================
+       PLATFORM LIST
+    ===================================================== */
+
+    .platform-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .platform-tag {
+        padding: 8px 11px;
+        border-radius: 10px;
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        color: #4b5563;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+
+    /* =====================================================
+       SAFETY CARD
+    ===================================================== */
+
+    .safety-card {
+        background: linear-gradient(
+            135deg,
+            #f5f3ff,
+            #faf5ff
+        );
+        border: 1px solid #ddd6fe;
+    }
+
+    .safety-card p {
+        margin: 0;
+        color: #6b21a8;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+
+    @media (max-width: 900px) {
+
+        .forwarded-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .forwarded-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+
+    @media (max-width: 600px) {
+
+        .forwarded-page {
+            padding: 35px 15px 60px;
+        }
+
+        .forwarded-title-area h1 {
+            font-size: 32px;
+        }
+
+        .forwarded-card {
+            padding: 20px;
+        }
+
+        .language-detection {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .detected-language {
+            align-self: flex-start;
+        }
+    }
+
+</style>
+
+
+<div class="forwarded-page">
+
+    <!-- =================================================
+         HEADER
+    ================================================= -->
+
+    <div class="forwarded-header">
+
+        <div class="forwarded-title-area">
+
+            <h1>Forwarded Message</h1>
+
+            <p>
+                Analyze forwarded messages before trusting or sharing them.
+            </p>
+
+        </div>
+
+        <div class="online-status">
+
+            <span class="online-dot"></span>
+
+            AI Detection Online
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         MAIN GRID
+    ================================================= -->
+
+    <div class="forwarded-grid">
+
+
+        <!-- =============================================
+             MAIN ANALYSIS CARD
+        ============================================== -->
+
+        <div class="forwarded-card">
+
+            <div class="card-heading">
+
+                <div class="card-icon">
+                    ↗
+                </div>
+
+                <div>
+
+                    <h2>Forwarded Message Analysis</h2>
+
+                    <p>
+                        Paste the forwarded content below for analysis.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ERROR -->
+
+            {% if error %}
+
+            <div class="error-message">
+                {{ error }}
+            </div>
+
+            {% endif %}
+
+
+            <!-- =========================================
+                 PLATFORM
+            ========================================== -->
+
+            <label
+                class="field-label"
+                for="platform"
+            >
+                Source Platform
+            </label>
+
+            <select
+                class="platform-select"
+                id="platform"
+                name="platform"
+                form="forwardedAnalysisForm"
+            >
+
+                <option value="WhatsApp">
+                    WhatsApp
+                </option>
+
+                <option value="Instagram">
+                    Instagram
+                </option>
+
+                <option value="Facebook">
+                    Facebook
+                </option>
+
+                <option value="Telegram">
+                    Telegram
+                </option>
+
+                <option value="X">
+                    X
+                </option>
+
+                <option value="YouTube">
+                    YouTube
+                </option>
+
+                <option value="Other" selected>
+                    Other
+                </option>
+
+            </select>
+
+
+            <!-- =========================================
+                 MESSAGE
+            ========================================== -->
+
+            <label
+                class="field-label"
+                for="forwardedMessage"
+            >
+                Forwarded Message
+            </label>
+
+            <div class="message-wrapper">
+
+                <textarea
+                    id="forwardedMessage"
+                    name="message"
+                    class="message-box"
+                    form="forwardedAnalysisForm"
+                    maxlength="5000"
+                    placeholder="Paste the forwarded message here..."
+                ></textarea>
+
+            </div>
+
+
+            <!-- MESSAGE FOOTER -->
+
+            <div class="message-footer">
+
+                <span
+                    class="character-count"
+                    id="characterCount"
+                >
+                    0 / 5000
+                </span>
+
+                <button
+                    type="button"
+                    class="clear-button"
+                    id="clearMessage"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+
+            <!-- =========================================
+                 AUTOMATIC LANGUAGE DETECTION
+            ========================================== -->
+
+            <div class="language-detection">
+
+                <div class="language-left">
+
+                    <div class="language-icon">
+                        A
+                    </div>
+
+                    <div class="language-text">
+
+                        <strong>
+                            Automatic Language Detection
+                        </strong>
+
+                        <span>
+                            RegionalGuard automatically identifies the message language.
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div
+                    class="detected-language"
+                    id="detectedLanguage"
+                >
+                    Waiting for message
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 ANALYZE FORM
+            ========================================== -->
+
+            <form
+                id="forwardedAnalysisForm"
+                method="POST"
+                action="/analyze-forwarded-message"
+            >
+
+                <button
+                    type="submit"
+                    class="analyze-button"
+                >
+                    Analyze Forwarded Message
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- =============================================
+             RIGHT SIDEBAR
+        ============================================== -->
+
+        <div>
+
+
+            <!-- HOW IT WORKS -->
+
+            <div class="side-card">
+
+                <h3>
+                    How It Works
+                </h3>
+
+                <div class="step">
+
+                    <div class="step-number">
+                        1
+                    </div>
+
+                    <div class="step-text">
+
+                        <strong>
+                            Paste Message
+                        </strong>
+
+                        <span>
+                            Copy and paste the forwarded content.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-number">
+                        2
+                    </div>
+
+                    <div class="step-text">
+
+                        <strong>
+                            Detect Language
+                        </strong>
+
+                        <span>
+                            English, Marathi, Hindi and Hinglish are detected automatically.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-number">
+                        3
+                    </div>
+
+                    <div class="step-text">
+
+                        <strong>
+                            Analyze Threats
+                        </strong>
+
+                        <span>
+                            RegionalGuard checks suspicious patterns and risk indicators.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-number">
+                        4
+                    </div>
+
+                    <div class="step-text">
+
+                        <strong>
+                            Get Result
+                        </strong>
+
+                        <span>
+                            View risk level, score, category and explanation.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUPPORTED PLATFORMS -->
+
+            <div class="side-card">
+
+                <h3>
+                    Supported Platforms
+                </h3>
+
+                <div class="platform-list">
+
+                    <span class="platform-tag">
+                        WhatsApp
+                    </span>
+
+                    <span class="platform-tag">
+                        Instagram
+                    </span>
+
+                    <span class="platform-tag">
+                        Facebook
+                    </span>
+
+                    <span class="platform-tag">
+                        Telegram
+                    </span>
+
+                    <span class="platform-tag">
+                        X
+                    </span>
+
+                    <span class="platform-tag">
+                        YouTube
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- SAFETY -->
+
+            <div class="side-card safety-card">
+
+                <h3>
+                    Safety First
+                </h3>
+
+                <p>
+                    Do not share OTPs, passwords, PINs or sensitive
+                    personal information even when a forwarded message
+                    appears urgent or trustworthy.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+
+        /* ================================================
+           ELEMENTS
+        ================================================= */
+
+        const messageBox =
+            document.getElementById(
+                "forwardedMessage"
+            );
+
+        const characterCount =
+            document.getElementById(
+                "characterCount"
+            );
+
+        const detectedLanguage =
+            document.getElementById(
+                "detectedLanguage"
+            );
+
+        const clearButton =
+            document.getElementById(
+                "clearMessage"
+            );
+
+
+        /* ================================================
+           CHARACTER COUNT
+        ================================================= */
+
+        function updateCharacterCount() {
+
+            const length =
+                messageBox.value.length;
+
+            characterCount.textContent =
+                length + " / 5000";
+        }
+
+
+        /* ================================================
+           LANGUAGE DETECTION
+        ================================================= */
+
+        function detectLanguage(text) {
+
+            if (
+                !text ||
+                !text.trim()
+            ) {
+
+                return "Waiting for message";
+            }
+
+
+            /* --------------------------------------------
+               DEVANAGARI DETECTION
+            --------------------------------------------- */
+
+            const devanagariMatches =
+                text.match(
+                    /[\u0900-\u097F]/g
+                );
+
+            const devanagariCount =
+                devanagariMatches
+                    ? devanagariMatches.length
+                    : 0;
+
+
+            /* --------------------------------------------
+               MARATHI PATTERNS
+            --------------------------------------------- */
+
+            const marathiPatterns = [
+
+                "आहे",
+                "आणि",
+                "तुम्ही",
+                "तुमचा",
+                "तुमचे",
+                "कृपया",
+                "पैसे",
+                "बक्षीस",
+                "लॉटरी",
+                "खाते",
+                "शासन",
+                "सरकार",
+                "योजना",
+                "तुम्हाला",
+                "मिळाले"
+            ];
+
+
+            /* --------------------------------------------
+               HINDI PATTERNS
+            --------------------------------------------- */
+
+            const hindiPatterns = [
+
+                "है",
+                "और",
+                "आप",
+                "आपका",
+                "आपके",
+                "कृपया",
+                "पैसे",
+                "इनाम",
+                "लॉटरी",
+                "खाता",
+                "सरकार",
+                "योजना",
+                "आपको",
+                "मिला"
+            ];
+
+
+            let marathiScore = 0;
+
+            let hindiScore = 0;
+
+
+            marathiPatterns.forEach(
+                function (pattern) {
+
+                    if (
+                        text.includes(pattern)
+                    ) {
+
+                        marathiScore++;
+                    }
+                }
+            );
+
+
+            hindiPatterns.forEach(
+                function (pattern) {
+
+                    if (
+                        text.includes(pattern)
+                    ) {
+
+                        hindiScore++;
+                    }
+                }
+            );
+
+
+            /* --------------------------------------------
+               DEVANAGARI RESULT
+            --------------------------------------------- */
+
+            if (
+                devanagariCount > 0
+            ) {
+
+                if (
+                    marathiScore >
+                    hindiScore
+                ) {
+
+                    return "Marathi";
+                }
+
+
+                if (
+                    hindiScore >
+                    marathiScore
+                ) {
+
+                    return "Hindi";
+                }
+
+
+                return "Hindi";
+            }
+
+
+            /* --------------------------------------------
+               HINGLISH DETECTION
+            --------------------------------------------- */
+
+            const lowerText =
+                text.toLowerCase();
+
+
+            const hinglishPatterns = [
+
+                "aap",
+                "apka",
+                "apko",
+                "hai",
+                "hain",
+                "karo",
+                "karna",
+                "milega",
+                "mil gaya",
+                "paisa",
+                "paise",
+                "account",
+                "otp",
+                "bhejo",
+                "turant",
+                "abhi",
+                "nahi",
+                "kyu",
+                "kyon",
+                "job",
+                "lottery",
+                "inaam",
+                "sarkar"
+            ];
+
+
+            let hinglishScore = 0;
+
+
+            hinglishPatterns.forEach(
+                function (pattern) {
+
+                    const escapedPattern =
+                        pattern.replace(
+                            /[.*+?^${}()|[\]\\]/g,
+                            "\\$&"
+                        );
+
+                    const regex =
+                        new RegExp(
+                            "\\b" +
+                            escapedPattern +
+                            "\\b",
+                            "i"
+                        );
+
+                    if (
+                        regex.test(
+                            lowerText
+                        )
+                    ) {
+
+                        hinglishScore++;
+                    }
+                }
+            );
+
+
+            if (
+                hinglishScore >= 2
+            ) {
+
+                return "Hinglish";
+            }
+
+
+            /* --------------------------------------------
+               DEFAULT
+            --------------------------------------------- */
+
+            return "English";
+        }
+
+
+        /* ================================================
+           UPDATE LANGUAGE
+        ================================================= */
+
+        function updateLanguage() {
+
+            const language =
+                detectLanguage(
+                    messageBox.value
+                );
+
+            detectedLanguage.textContent =
+                language;
+        }
+
+
+        /* ================================================
+           MESSAGE INPUT
+        ================================================= */
+
+        messageBox.addEventListener(
+            "input",
+            function () {
+
+                updateCharacterCount();
+
+                updateLanguage();
+
+            }
+        );
+
+
+        /* ================================================
+           CLEAR MESSAGE
+        ================================================= */
+
+        clearButton.addEventListener(
+            "click",
+            function () {
+
+                messageBox.value = "";
+
+                updateCharacterCount();
+
+                updateLanguage();
+
+                messageBox.focus();
+
+            }
+        );
+
+
+        /* ================================================
+           INITIAL STATE
+        ================================================= */
+
+        updateCharacterCount();
+
+        updateLanguage();
+
+    }
+);
+
+</script>
+
+{% endblock %}
